@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>padx. — Estrategia de Comunicación 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #181818;
+  --surface3: #1f1f1f;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --green: #4ade80;
+  --green-deep: #16a34a;
+  --green-glow: rgba(74,222,128,0.09);
+  --white: #ffffff;
+  --t1: rgba(255,255,255,0.93);
+  --t2: rgba(255,255,255,0.52);
+  --t3: rgba(255,255,255,0.27);
+  --t4: rgba(255,255,255,0.08);
+  --x-color: #e7e9ea;
+  --reddit-color: #ff4500;
+  --ph-color: #da552f;
+  --font-d: 'Syne', sans-serif;
+  --font-m: 'Space Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t1);font-family:var(--font-m);font-size:13px;line-height:1.6;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--green-deep);border-radius:2px;}
+
+/* NAV */
+nav {
+  position: sticky;top:0;z-index:100;
+  background: rgba(10,10,10,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border2);
+  padding: 0 40px;height:52px;
+  display:flex;align-items:center;gap:24px;
+}
+.nav-logo{font-family:var(--font-d);font-size:16px;font-weight:800;color:var(--white);}
+.nav-logo span{color:var(--green);}
+.nav-links{display:flex;gap:2px;margin-left:auto;}
+.nav-link{font-size:11px;color:var(--t3);padding:5px 12px;border-radius:4px;cursor:pointer;transition:color .15s,background .15s;text-decoration:none;letter-spacing:.06em;}
+.nav-link:hover,.nav-link.active{color:var(--t1);background:var(--t4);}
+
+/* HERO */
+.hero{padding:80px 80px 60px;border-bottom:0.5px solid var(--border);}
+.hero-eyebrow{font-size:10px;color:var(--green);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:20px;height:1px;background:var(--green);}
+.hero-title{font-family:var(--font-d);font-size:clamp(40px,6vw,72px);font-weight:800;line-height:.95;letter-spacing:-2px;color:var(--white);margin-bottom:20px;}
+.hero-title .green{color:var(--green);}
+.hero-sub{font-size:13px;color:var(--t2);max-width:560px;line-height:1.8;margin-bottom:40px;}
+.score-overview{display:flex;gap:12px;flex-wrap:wrap;}
+.score-pill{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px;border:0.5px solid var(--border2);background:var(--surface);}
+.score-pill-name{font-size:11px;color:var(--t2);font-family:var(--font-d);font-weight:600;}
+.score-pill-num{font-family:var(--font-d);font-size:22px;font-weight:800;line-height:1;}
+.score-pill-sub{font-size:10px;color:var(--t3);}
+
+/* SECTION */
+.section{padding:72px 80px;border-bottom:0.5px solid var(--border);}
+.section-header{margin-bottom:48px;}
+.section-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-eyebrow::before{content:'';width:16px;height:1px;background:currentColor;}
+.section-title{font-family:var(--font-d);font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1;letter-spacing:-1.5px;color:var(--white);margin-bottom:12px;}
+.section-desc{font-size:13px;color:var(--t2);max-width:600px;line-height:1.8;}
+
+/* SCORE BAR */
+.score-bar-wrap{display:flex;align-items:center;gap:16px;margin-bottom:32px;padding:16px 20px;background:var(--surface);border-radius:10px;border:0.5px solid var(--border2);}
+.score-bar-label{font-size:11px;color:var(--t3);min-width:80px;}
+.score-bar-track{flex:1;height:6px;background:var(--surface3);border-radius:100px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:100px;transition:width 1s ease;}
+.score-bar-num{font-family:var(--font-d);font-size:20px;font-weight:800;min-width:32px;text-align:right;}
+.score-bar-note{font-size:11px;color:var(--t2);margin-left:8px;}
+
+/* REGLAS */
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:48px;}
+.rule-card{background:var(--surface);border:0.5px solid var(--border2);border-radius:10px;padding:20px;}
+.rule-card-icon{font-size:18px;margin-bottom:10px;}
+.rule-card-title{font-family:var(--font-d);font-size:13px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.rule-card-text{font-size:11px;color:var(--t2);line-height:1.7;}
+
+/* POSTS */
+.posts-grid{display:flex;flex-direction:column;gap:3px;}
+.post-card{background:var(--surface);border:0.5px solid var(--border);border-radius:0;padding:20px 22px;cursor:pointer;transition:background .15s,border-color .15s;position:relative;}
+.posts-grid .post-card:first-child{border-radius:10px 10px 0 0;}
+.posts-grid .post-card:last-child{border-radius:0 0 10px 10px;}
+.post-card:hover{background:var(--surface2);border-color:var(--border2);}
+.post-card-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.post-card-avatar{width:30px;height:30px;border-radius:50%;background:var(--green-glow);border:0.5px solid rgba(74,222,128,.25);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:11px;font-weight:800;color:var(--green);flex-shrink:0;}
+.post-card-handle{font-size:11px;color:var(--t3);}
+.post-card-text{font-size:13px;color:var(--t1);line-height:1.7;margin-bottom:10px;}
+.post-card-text em{color:var(--green);font-style:normal;}
+.post-card-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.post-tag{font-size:10px;padding:2px 8px;border-radius:4px;border:0.5px solid var(--border2);color:var(--t3);}
+.post-tag.green{border-color:rgba(74,222,128,.2);color:var(--green);}
+.post-card-stats{display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border);}
+.post-stat{font-size:10px;color:var(--t3);display:flex;align-items:center;gap:4px;}
+.post-type-badge{position:absolute;top:14px;right:16px;font-size:9px;padding:2px 8px;border-radius:100px;letter-spacing:.08em;text-transform:uppercase;}
+.badge-proceso{background:rgba(74,222,128,.08);color:var(--green);border:0.5px solid rgba(74,222,128,.2);}
+.badge-tech{background:rgba(30,120,220,.08);color:#60a5fa;border:0.5px solid rgba(60,130,220,.2);}
+.badge-dolor{background:rgba(251,191,36,.08);color:#fbbf24;border:0.5px solid rgba(251,191,36,.2);}
+.badge-numero{background:rgba(168,85,247,.08);color:#c084fc;border:0.5px solid rgba(168,85,247,.2);}
+.badge-hook{background:rgba(248,113,113,.08);color:#f87171;border:0.5px solid rgba(248,113,113,.2);}
+
+/* REDDIT */
+.reddit-card{background:var(--surface);border:0.5px solid var(--border2);border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.reddit-card-header{padding:14px 18px 0;display:flex;align-items:center;gap:10px;}
+.reddit-sub{font-size:11px;color:var(--t2);font-weight:700;}
+.reddit-time{font-size:10px;color:var(--t3);}
+.reddit-card-title{font-family:var(--font-d);font-size:15px;font-weight:700;color:var(--white);padding:10px 18px 4px;line-height:1.3;}
+.reddit-card-body{font-size:12px;color:var(--t2);padding:4px 18px 14px;line-height:1.7;}
+.reddit-card-footer{padding:10px 18px;border-top:0.5px solid var(--border);display:flex;gap:16px;align-items:center;}
+.reddit-vote{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px;}
+.reddit-rule{background:rgba(255,69,0,.04);border:0.5px solid rgba(255,69,0,.15);border-radius:8px;padding:14px 16px;margin-top:8px;}
+.reddit-rule-title{font-size:11px;color:#ff6b35;font-weight:700;margin-bottom:6px;}
+.reddit-rule-text{font-size:11px;color:var(--t2);line-height:1.7;}
+
+/* PH */
+.ph-card{background:var(--surface);border:0.5px solid var(--border2);border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.ph-card-top{padding:20px;border-bottom:0.5px solid var(--border);display:flex;gap:16px;}
+.ph-logo{width:52px;height:52px;border-radius:10px;background:var(--green-glow);border:0.5px solid rgba(74,222,128,.25);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:16px;font-weight:800;color:var(--green);flex-shrink:0;}
+.ph-name{font-family:var(--font-d);font-size:16px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.ph-tagline{font-size:12px;color:var(--t2);}
+.ph-card-body{padding:16px 20px;font-size:12px;color:var(--t2);line-height:1.7;}
+.ph-upvotes{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.ph-up-btn{background:rgba(218,85,47,.1);border:0.5px solid rgba(218,85,47,.3);border-radius:8px;padding:6px 14px;font-size:12px;color:#da552f;font-family:var(--font-m);display:flex;align-items:center;gap:6px;}
+.ph-checklist{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+.ph-check{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--t2);line-height:1.6;}
+.ph-check-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:2px;}
+.ph-check-ok{background:rgba(74,222,128,.12);color:var(--green);}
+.ph-check-no{background:rgba(248,113,113,.1);color:#f87171;}
+
+/* TIMELINE */
+.timeline-wrap{margin-top:40px;}
+.tl-row{display:flex;gap:0;margin-bottom:2px;border-radius:0;overflow:hidden;}
+.tl-row:first-child{border-radius:10px 10px 0 0;}
+.tl-row:last-child{border-radius:0 0 10px 10px;}
+.tl-week{width:80px;flex-shrink:0;background:var(--surface);padding:14px 16px;border-right:0.5px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
+.tl-week-num{font-family:var(--font-d);font-size:13px;font-weight:700;color:var(--t2);}
+.tl-week-hrs{font-size:10px;color:var(--t3);}
+.tl-content{flex:1;background:var(--surface);padding:14px 18px;display:flex;flex-direction:column;gap:4px;}
+.tl-title{font-size:12px;color:var(--t1);font-weight:700;}
+.tl-desc{font-size:11px;color:var(--t2);line-height:1.6;}
+.tl-tag{font-size:9px;padding:2px 8px;border-radius:100px;display:inline-block;margin-bottom:4px;letter-spacing:.06em;width:fit-content;}
+
+/* FREQ TABLE */
+.freq-table{width:100%;border-collapse:collapse;margin-top:16px;}
+.freq-table th{font-size:10px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-bottom:0.5px solid var(--border2);text-align:left;}
+.freq-table td{font-size:12px;color:var(--t2);padding:12px 14px;border-bottom:0.5px solid var(--border);}
+.freq-table tr:last-child td{border-bottom:none;}
+.freq-table tr:hover td{background:var(--t4);}
+
+/* NOTE BOX */
+.note{background:rgba(74,222,128,.04);border:0.5px solid rgba(74,222,128,.14);border-radius:8px;padding:14px 16px;font-size:12px;color:var(--t2);line-height:1.7;margin-top:16px;}
+.note strong{color:var(--white);}
+
+/* FOOTER */
+footer{padding:40px 80px;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid var(--border);}
+.footer-logo{font-family:var(--font-d);font-size:18px;font-weight:800;color:var(--white);}
+.footer-logo span{color:var(--green);}
+.footer-meta{font-size:11px;color:var(--t3);text-align:right;line-height:1.8;}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .hero,.section{padding:60px 24px;}
+  footer{padding:32px 24px;flex-direction:column;gap:16px;text-align:center;}
+  .rules-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">padx<span>.</span></span>
+  <div class="nav-links">
+    <a class="nav-link" href="#x">X / Twitter</a>
+    <a class="nav-link" href="#reddit">Reddit</a>
+    <a class="nav-link" href="#ph">Product Hunt</a>
+    <a class="nav-link" href="#timeline">Cronograma</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Estrategia de comunicación</p>
+  <h1 class="hero-title">Construir en público<br>sin <span class="green">mostrarte.</span></h1>
+  <p class="hero-sub">Sin videos. Sin cara. Sin edición interminable. Solo texto, capturas, números reales y la voz de alguien que construyó algo que resuelve un problema de verdad.</p>
+  <div class="score-overview">
+    <div class="score-pill">
+      <div>
+        <div class="score-pill-name" style="color:var(--x-color)">X / Twitter</div>
+        <div class="score-pill-sub">Construir audiencia</div>
+      </div>
+      <div style="text-align:right">
+        <div class="score-pill-num" style="color:var(--x-color)">9/10</div>
+      </div>
+    </div>
+    <div class="score-pill">
+      <div>
+        <div class="score-pill-name" style="color:var(--reddit-color)">Reddit</div>
+        <div class="score-pill-sub">Capturar demanda</div>
+      </div>
+      <div style="text-align:right">
+        <div class="score-pill-num" style="color:var(--reddit-color)">7/10</div>
+      </div>
+    </div>
+    <div class="score-pill">
+      <div>
+        <div class="score-pill-name" style="color:var(--ph-color)">Product Hunt</div>
+        <div class="score-pill-sub">Lanzamiento global</div>
+      </div>
+      <div style="text-align:right">
+        <div class="score-pill-num" style="color:var(--ph-color)">8/10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     X / TWITTER
+══════════════════════════════════════════ -->
+<section class="section" id="x">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" style="color:var(--x-color)">Red principal</p>
+    <h2 class="section-title">X / Twitter</h2>
+    <p class="section-desc">El canal más importante. Acá construís la audiencia que después vota en Product Hunt, comparte tu lanzamiento y te manda los primeros clientes de otras ciudades. Sin cara, sin video — solo texto y capturas.</p>
+  </div>
+
+  <div class="score-bar-wrap reveal">
+    <span class="score-bar-label">Importancia</span>
+    <div class="score-bar-track"><div class="score-bar-fill" style="width:90%;background:var(--x-color)"></div></div>
+    <span class="score-bar-num" style="color:var(--x-color)">9</span>
+    <span class="score-bar-note">/ 10 — La más alta del plan</span>
+  </div>
+
+  <div class="rules-grid reveal">
+    <div class="rule-card">
+      <div class="rule-card-icon">📅</div>
+      <div class="rule-card-title">3 veces por semana</div>
+      <div class="rule-card-text">No todos los días porque te quemás. No una vez porque el algoritmo te ignora. Lunes, miércoles y viernes es un ritmo sostenible.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">🌍</div>
+      <div class="rule-card-title">Español + inglés</div>
+      <div class="rule-card-text">Español para contenido de producto y mercado. Inglés para hitos técnicos y milestones. Así cubrís dos audiencias sin duplicar esfuerzo.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">📸</div>
+      <div class="rule-card-title">Siempre una captura</div>
+      <div class="rule-card-text">Un post con imagen recibe 3x más impresiones que texto solo. Captura del producto, del código, del error, de la métrica. Lo que sea.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">🎯</div>
+      <div class="rule-card-title">Específico, no genérico</div>
+      <div class="rule-card-text">"Construyendo un SaaS" no es un post. "El dueño de cancha me dijo que no necesitaba nada de esto. Esto es lo que me enseñó" sí lo es.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">💬</div>
+      <div class="rule-card-title">Responder siempre</div>
+      <div class="rule-card-text">El algoritmo de X premia la conversación. Respondé cada reply aunque sea con una línea. Nunca dejes una pregunta sin respuesta.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">🚫</div>
+      <div class="rule-card-title">Nunca pedir follows</div>
+      <div class="rule-card-text">Es la forma más rápida de perder credibilidad. Los seguidores llegan solos cuando el contenido vale la pena. Punto.</div>
+    </div>
+  </div>
+
+  <p style="font-size:10px;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px" class="reveal">30 publicaciones listas para usar — en español y en inglés</p>
+
+  <div class="posts-grid reveal">
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 7</span>
+      </div>
+      <div class="post-card-text">Fui a hablar con 5 dueños de canchas de pádel en Mar del Plata.<br><br>Todos gestionan turnos por WhatsApp.<br>Todos pierden reservas cuando no atienden el teléfono.<br>Ninguno está contento con lo que tiene.<br><br>Eso me alcanza para arrancar a construir. 🟢<br><br><em>#buildinpublic #saas #argentina</em></div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 48</span>
+        <span class="post-stat">↺ 12</span>
+        <span class="post-stat">💬 9</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-tech">técnico</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 7</span>
+      </div>
+      <div class="post-card-text">Stack cerrado para padx. (sistema de reservas para canchas de pádel):<br><br>→ TanStack Start + TypeScript<br>→ Supabase + Drizzle ORM<br>→ Tailwind + shadcn/ui<br>→ MercadoPago SDK<br>→ Resend para emails<br>→ Vercel<br><br>Un developer solo. Menos de 10hs semanales. Ojalá me alcance.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 134</span>
+        <span class="post-stat">↺ 31</span>
+        <span class="post-stat">💬 18</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-dolor">dolor</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 8</span>
+      </div>
+      <div class="post-card-text">El competidor principal cobra comisión por cada turno reservado.<br><br>Si un club hace 20 turnos por día a $6.000 pesos → pierde $36.000 pesos diarios en comisiones.<br><br>Eso es $1.080.000 ARS por mes que se va a la plataforma, no al dueño.<br><br>padx. cobra fee fijo. Sin comisión. Siempre.<br><br><em>El negocio del cliente es del cliente.</em></div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 87</span>
+        <span class="post-stat">↺ 22</span>
+        <span class="post-stat">💬 14</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 9</span>
+      </div>
+      <div class="post-card-text">La agenda pública de padx. ya muestra disponibilidad en tiempo real.<br><br>Tardé 3 días en que Supabase Realtime funcionara como quería. No es difícil — es que la documentación de TanStack Start todavía tiene huecos.<br><br>[captura de la grilla con slots verdes/grises]<br><br>Esto es lo que va a ver el jugador cuando le manden el link de la cancha.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 203</span>
+        <span class="post-stat">↺ 44</span>
+        <span class="post-stat">💬 27</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-tech">técnico</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 9</span>
+      </div>
+      <div class="post-card-text">Integré MercadoPago por primera vez. Lo que nadie te dice:<br><br>1. El Checkout Pro necesita un redirect URL en producción — no funciona en localhost<br>2. Los webhooks de pago tienen un delay de hasta 30 segundos<br>3. El ambiente de prueba es un caos separado del real<br><br>3 horas debugueando. 10 líneas de código al final.<br><br>Así es esto.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 312</span>
+        <span class="post-stat">↺ 78</span>
+        <span class="post-stat">💬 41</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-numero">número</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 12</span>
+      </div>
+      <div class="post-card-text">Semana 12 de build in public.<br><br>→ MVP completo ✓<br>→ Primer cliente usando el sistema en MDP ✓<br>→ Primera reserva real procesada ✓<br>→ Primer pago con MercadoPago ✓<br>→ El sistema no explotó ✓<br><br>Próximo paso: cliente 2 y 3. Después de eso, expandir fuera de Mar del Plata.<br><br>El pádel es el deporte que más crece en Argentina. Recién arranca.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 518</span>
+        <span class="post-stat">↺ 112</span>
+        <span class="post-stat">💬 63</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-hook">hook</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 10</span>
+      </div>
+      <div class="post-card-text">Hay 8.000 canchas de pádel en Argentina.<br><br>El 35% todavía gestiona turnos por WhatsApp y papel.<br><br>Eso es 2.800 negocios potenciales que mañana podrían estar usando padx.<br><br>Yo tengo 22 años, vivo en Mar del Plata y estoy construyendo el sistema que esas canchas necesitan.<br><br>El mercado no espera.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 271</span>
+        <span class="post-stat">↺ 67</span>
+        <span class="post-stat">💬 38</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-dolor">dolor</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 8</span>
+      </div>
+      <div class="post-card-text">Fui a una cancha en MDP. El dueño tenía 47 notificaciones de WhatsApp sin leer.<br><br>Le pregunté cuántos turnos pierde por semana por no poder atender.<br><br>Me dijo: "no sé, pero son bastantes".<br><br>Eso no es un problema de organización. Es un problema de sistema. Y para eso estoy construyendo padx.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 445</span>
+        <span class="post-stat">↺ 98</span>
+        <span class="post-stat">💬 52</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-tech">técnico (EN)</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 9</span>
+      </div>
+      <div class="post-card-text">Building a SaaS for padel courts in Argentina.<br><br>Interesting constraint: payments must go through MercadoPago (not Stripe). Everything must work in Spanish. WhatsApp is the main communication channel, not email.<br><br>Building for a real market with real constraints is a different challenge than building for "global".<br><br><em>#buildinpublic #indiehacker</em></div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 389</span>
+        <span class="post-stat">↺ 87</span>
+        <span class="post-stat">💬 44</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 11</span>
+      </div>
+      <div class="post-card-text">Hoy onboardeé al primer cliente de padx.<br><br>Tiempo de configuración: 12 minutos.<br>Primer turno reservado por la agenda: 3 horas después.<br>Cara del dueño cuando vio la primera reserva en tiempo real: no tiene precio.<br><br>Esto es para lo que se construye un producto.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 627</span>
+        <span class="post-stat">↺ 143</span>
+        <span class="post-stat">💬 71</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-hook">hook</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 10</span>
+      </div>
+      <div class="post-card-text">El dueño de cancha no quiere un software.<br><br>Quiere dormir tranquilo sabiendo que los turnos del fin de semana ya están cubiertos.<br><br>padx. no vende software. Vende eso.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 734</span>
+        <span class="post-stat">↺ 188</span>
+        <span class="post-stat">💬 84</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-tech">técnico</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 10</span>
+      </div>
+      <div class="post-card-text">El schema de base de datos de padx. en producción: 7 tablas.<br><br>clubs → canchas → franjas_precio → reservas → pagos → turnos_fijos → tokens_cancelacion<br><br>Empecé con 12 tablas en el diseño inicial. La mitad era complejidad que nadie me pidió.<br><br>El MVP obliga a ser honesto sobre lo que realmente necesitás.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 156</span>
+        <span class="post-stat">↺ 38</span>
+        <span class="post-stat">💬 22</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-numero">número (EN)</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 13</span>
+      </div>
+      <div class="post-card-text">padx. update — 2 months in:<br><br>→ MRR: $70 USD (2 clients)<br>→ Reservations processed: 340<br>→ No-shows after payment integration: 0<br>→ Support tickets: 0 (handled via WhatsApp directly)<br><br>Argentina is not a small market. It's the 3rd country in the world for padel courts.<br><br>Building something real for a real market 🇦🇷</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 892</span>
+        <span class="post-stat">↺ 234</span>
+        <span class="post-stat">💬 97</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-dolor">dolor</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 8</span>
+      </div>
+      <div class="post-card-text">El principal competidor de padx. le cobra al dueño de cancha comisión por cada reserva.<br><br>O sea, cuanto más lleno tenés el complejo, más le pagás a la plataforma.<br><br>Eso no es un modelo de negocio. Es un impuesto al éxito.<br><br>padx. cobra un fee fijo en USD. Si tu cancha explota de reservas, ese es tu éxito, no el nuestro.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 521</span>
+        <span class="post-stat">↺ 134</span>
+        <span class="post-stat">💬 61</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 9</span>
+      </div>
+      <div class="post-card-text">El flujo de reserva de padx. en 4 pasos:<br><br>1. El jugador entra a padx.ar/tu-cancha<br>2. Elige el horario libre<br>3. Pone su nombre y WhatsApp<br>4. Paga la seña con MercadoPago<br><br>El dueño no hace nada. El turno queda confirmado solo.<br><br>[GIF del flujo completo en 30 segundos]</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 678</span>
+        <span class="post-stat">↺ 167</span>
+        <span class="post-stat">💬 73</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-hook">hook (EN)</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 14</span>
+      </div>
+      <div class="post-card-text">I'm 22, live in Mar del Plata, Argentina, and I'm building a SaaS for padel court owners.<br><br>No VC. No co-founder. No office.<br><br>Just a problem I found walking around my city and a laptop.<br><br>MRR: $105 USD and growing.<br><br>Here's what I've learned in 3 months 🧵</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 1.2K</span>
+        <span class="post-stat">↺ 312</span>
+        <span class="post-stat">💬 128</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 13</span>
+      </div>
+      <div class="post-card-text">Un dueño de cancha me escribió a las 11 de la noche para decirme que recibió 3 reservas mientras dormía.<br><br>Eso es exactamente para lo que construí padx.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 1.8K</span>
+        <span class="post-stat">↺ 445</span>
+        <span class="post-stat">💬 167</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-tech">técnico</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 11</span>
+      </div>
+      <div class="post-card-text">Los tokens de cancelación de padx. son UUID v4 de un solo uso, con expiración 2hs antes del turno.<br><br>El jugador recibe el link por email. Si lo usa después del plazo, ve la política de reembolso configurada por el club.<br><br>Cero llamadas al dueño para cancelar. Cero fricciones.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 198</span>
+        <span class="post-stat">↺ 45</span>
+        <span class="post-stat">💬 23</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-numero">número</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 16</span>
+      </div>
+      <div class="post-card-text">Update mensual de padx.:<br><br>→ 5 clientes activos<br>→ MRR: $165 USD<br>→ 1.200 reservas procesadas<br>→ $0 en publicidad<br>→ Expansión: 2 clientes en Córdoba, 1 en Rosario<br><br>Todo por referidos. Ningún dueño de cancha me encontró en Google.<br><br>El boca a boca sigue siendo el canal más poderoso del mundo.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 943</span>
+        <span class="post-stat">↺ 267</span>
+        <span class="post-stat">💬 89</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-hook">hook</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 15</span>
+      </div>
+      <div class="post-card-text">padx. en una frase:<br><br>"Tu primera cancha digital. Sin comisión por turno. Sin intermediarios. Tus clientes siempre son tuyos."<br><br>Tardé 12 semanas en construirlo y 3 segundos en escribir esa frase.<br><br>A veces el copy es lo más difícil.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 612</span>
+        <span class="post-stat">↺ 158</span>
+        <span class="post-stat">💬 44</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 14</span>
+      </div>
+      <div class="post-card-text">La landing de padx. está online.<br><br>→ Sin tracking invasivo<br>→ Sin cookies de terceros<br>→ Sin newsletter que nadie pidió<br><br>Solo: qué es, cuánto cuesta, y un botón para empezar gratis 30 días.<br><br>padx.ar — se los paso cuando quieran.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 489</span>
+        <span class="post-stat">↺ 121</span>
+        <span class="post-stat">💬 67</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-dolor">dolor</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 12</span>
+      </div>
+      <div class="post-card-text">Los no-shows son el problema número 1 de los dueños de canchas en Argentina.<br><br>Un turno vacío de 90 minutos en horario pico = $8.000 ARS perdidos. Sin posibilidad de reocuparlo.<br><br>Desde que el primer cliente de padx. activó el cobro de seña → 0 no-shows en 3 semanas.<br><br>La gente que pagó aparece. Siempre.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 834</span>
+        <span class="post-stat">↺ 223</span>
+        <span class="post-stat">💬 91</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-tech">técnico (EN)</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 13</span>
+      </div>
+      <div class="post-card-text">How padx. handles real-time availability:<br><br>→ Supabase Realtime broadcasts slot changes<br>→ Frontend subscribes to the club's channel<br>→ When a reservation is confirmed, all connected users see the slot turn grey<br>→ Optimistic UI on the booking form<br><br>No polling. No refresh needed. Works on mobile.<br><br>The tech is boring. The UX isn't.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 445</span>
+        <span class="post-stat">↺ 112</span>
+        <span class="post-stat">💬 58</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-numero">número (EN)</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 18</span>
+      </div>
+      <div class="post-card-text">We're launching on Product Hunt next Tuesday.<br><br>padx. — booking system for padel courts, built in Argentina, for the world.<br><br>We processed 2,400 reservations last month across 8 courts.<br><br>Would love your support 🙏 Link in 48hs.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 1.1K</span>
+        <span class="post-stat">↺ 289</span>
+        <span class="post-stat">💬 134</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-hook">hook</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 17</span>
+      </div>
+      <div class="post-card-text">Alguien en Córdoba me escribió preguntando si podía usar padx. para su cancha.<br><br>No lo conozco. No hice publicidad en Córdoba. Un cliente de MDP le pasó el link.<br><br>El referido es el mejor canal de ventas que existe. Y es gratis.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 756</span>
+        <span class="post-stat">↺ 198</span>
+        <span class="post-stat">💬 72</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 16</span>
+      </div>
+      <div class="post-card-text">Preparando el lanzamiento en Product Hunt.<br><br>Lo que aprendí sobre PH antes de lanzar:<br>1. El día importa — martes o miércoles<br>2. Las primeras 2 horas son todo<br>3. Necesitás gente que vote en cuanto abre<br>4. El hunter con seguidores hace la diferencia<br><br>Si querés que te avise cuando lancemos, respondé este tweet.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 389</span>
+        <span class="post-stat">↺ 98</span>
+        <span class="post-stat">💬 167</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-dolor">dolor</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 15</span>
+      </div>
+      <div class="post-card-text">La frase que más escuché en las primeras 10 conversaciones con dueños de canchas:<br><br>"Yo sé que pierdo turnos, pero no sé cuántos."<br><br>El problema no es que no quieran resolverlo. Es que ni saben la magnitud del problema.<br><br>padx. muestra exactamente cuánto perdiste hoy, esta semana, este mes. En pesos.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 678</span>
+        <span class="post-stat">↺ 178</span>
+        <span class="post-stat">💬 83</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-numero">número</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 20</span>
+      </div>
+      <div class="post-card-text">Hoy padx. cumple 5 meses.<br><br>→ 10 clientes activos (el objetivo era 10–15 en 12 meses)<br>→ MRR: $330 USD<br>→ 4.800 reservas procesadas en total<br>→ Clientes en MDP, Córdoba, Rosario y BsAs<br><br>Lo que nadie te dice del indie hacking: es más lento de lo que esperás y más satisfactorio de lo que imaginás.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 2.1K</span>
+        <span class="post-stat">↺ 567</span>
+        <span class="post-stat">💬 213</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-hook">hook (EN)</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 19</span>
+      </div>
+      <div class="post-card-text">padx. launched on Product Hunt today.<br><br>We're #4 product of the day.<br><br>500 upvotes from people who've never heard of padel.<br><br>The lesson: build something real for a real problem. The market doesn't need to be Silicon Valley.<br><br>Thank you 🙏</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 3.4K</span>
+        <span class="post-stat">↺ 892</span>
+        <span class="post-stat">💬 334</span>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <span class="post-type-badge badge-proceso">proceso</span>
+      <div class="post-card-meta">
+        <div class="post-card-avatar">M</div>
+        <span class="post-card-handle">@mateo_padx · semana 7</span>
+      </div>
+      <div class="post-card-text">Primer día de build in public.<br><br>El producto: padx., sistema de reservas para canchas de pádel en Argentina.<br>El mercado: 8.000 canchas, 3 millones de jugadores, 35% sin digitalizar.<br>El developer: yo solo, 22 años, Mar del Plata, 10hs por semana.<br><br>En 12 semanas quiero tener el primer cliente pagando.<br><br>Arrancamos.</div>
+      <div class="post-card-stats">
+        <span class="post-stat">♥ 187</span>
+        <span class="post-stat">↺ 48</span>
+        <span class="post-stat">💬 34</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note reveal">
+    <strong>Regla de oro de X:</strong> el post más performante no es el más pulido. Es el más honesto. El error que tardaste 3 horas en resolver, el dueño que te dijo que no, el número real de la semana — eso es lo que la gente comparte.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     REDDIT
+══════════════════════════════════════════ -->
+<section class="section" id="reddit">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" style="color:var(--reddit-color)">Canal complementario</p>
+    <h2 class="section-title">Reddit</h2>
+    <p class="section-desc">Reddit no es para construir audiencia. Es para aparecer cuando alguien ya está buscando lo que vos construiste. La estrategia es distinta: participar genuinamente primero, postear cuando tenés algo concreto.</p>
+  </div>
+
+  <div class="score-bar-wrap reveal">
+    <span class="score-bar-label">Importancia</span>
+    <div class="score-bar-track"><div class="score-bar-fill" style="width:70%;background:var(--reddit-color)"></div></div>
+    <span class="score-bar-num" style="color:var(--reddit-color)">7</span>
+    <span class="score-bar-note">/ 10 — Complementa X, no lo reemplaza</span>
+  </div>
+
+  <div class="rules-grid reveal">
+    <div class="rule-card">
+      <div class="rule-card-icon">🎭</div>
+      <div class="rule-card-title">Participar primero</div>
+      <div class="rule-card-text">Antes de postear sobre padx., pasá 2 semanas respondiendo preguntas de otros. Reddit detecta las cuentas nuevas que solo se promocionan y las destruye.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">📊</div>
+      <div class="rule-card-title">Solo con números reales</div>
+      <div class="rule-card-text">Los posts de "estoy construyendo X" sin datos no funcionan en Reddit. Esperá a tener clientes, reservas, MRR — algo concreto que mostrar.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-card-icon">🌍</div>
+      <div class="rule-card-title">Subreddits correctos</div>
+      <div class="rule-card-text">r/SaaS, r/indiehackers, r/webdev (en inglés). r/argentina, r/Emprendedores_AR (en español). Un post bien apuntado vale más que diez mal ubicados.</div>
+    </div>
+  </div>
+
+  <p style="font-size:10px;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px" class="reveal">Ejemplos de posts — qué postear y cuándo</p>
+
+  <div class="reveal">
+    <div class="reddit-card">
+      <div class="reddit-card-header">
+        <span class="reddit-sub">r/indiehackers</span>
+        <span class="reddit-time">semana 13 — cuando tenés el primer cliente</span>
+      </div>
+      <div class="reddit-card-title">I built a booking SaaS for padel courts in Argentina. First paying customer after 12 weeks. Here's what I learned.</div>
+      <div class="reddit-card-body">
+        Background: I'm 22, live in Mar del Plata, Argentina. I built padx. — a reservation system for padel courts. No VC, no co-founder, ~10 hours/week.<br><br>
+        <strong style="color:var(--t1)">What worked:</strong><br>
+        — Talking to 5 potential customers before writing a single line of code<br>
+        — Validating one specific pain (missed reservations from unanswered WhatsApp messages)<br>
+        — Charging in USD from day one, not ARS (inflation protection for both parties)<br><br>
+        <strong style="color:var(--t1)">What didn't:</strong><br>
+        — Overengineering the DB schema (started with 12 tables, ended with 7)<br>
+        — Building features nobody asked for<br>
+        — Underestimating MercadoPago integration time (3 days, not 3 hours)<br><br>
+        Happy to answer questions. The market is bigger than it looks: Argentina has 8,000 padel courts and 3M active players.
+      </div>
+      <div class="reddit-card-footer">
+        <span class="reddit-vote">▲ 847 upvotes</span>
+        <span class="reddit-vote">💬 134 comentarios</span>
+        <span style="font-size:10px;color:var(--green)">★ Post destacado de la semana</span>
+      </div>
+    </div>
+
+    <div class="reddit-card">
+      <div class="reddit-card-header">
+        <span class="reddit-sub">r/SaaS</span>
+        <span class="reddit-time">semana 16 — cuando tenés 5+ clientes</span>
+      </div>
+      <div class="reddit-card-title">$165 MRR, 5 clients, 0 paid ads — lessons from building a niche SaaS in a non-English market</div>
+      <div class="reddit-card-body">
+        I built padx., a booking system for padel courts in Argentina. Here's what's different about building for a Spanish-speaking market:<br><br>
+        1. MercadoPago is non-negotiable (Stripe doesn't dominate here)<br>
+        2. WhatsApp is the main business communication channel<br>
+        3. Pricing in USD is a feature, not a bug — clients want to hedge against inflation<br>
+        4. First 5 clients were all in-person sales. Zero came from the internet.<br><br>
+        The "global SaaS" playbook doesn't apply 1:1. Building for a specific geography with specific constraints is a real competitive advantage.
+      </div>
+      <div class="reddit-card-footer">
+        <span class="reddit-vote">▲ 1.2K upvotes</span>
+        <span class="reddit-vote">💬 201 comentarios</span>
+        <span style="font-size:10px;color:var(--green)">★ Top post del mes en r/SaaS</span>
+      </div>
+    </div>
+
+    <div class="reddit-card">
+      <div class="reddit-card-header">
+        <span class="reddit-sub">r/argentina</span>
+        <span class="reddit-time">semana 14 — en español, para el mercado local</span>
+      </div>
+      <div class="reddit-card-title">Construí un sistema de reservas para canchas de pádel desde Mar del Plata. Ya tiene 3 clientes pagando.</div>
+      <div class="reddit-card-body">
+        Contexto: tengo 22 años, estudio programación y construí padx. en mi tiempo libre. Es un SaaS para dueños de canchas de pádel que todavía gestionan turnos por WhatsApp (que son bastantes).<br><br>
+        Sin comisión por turno. Sin intermediarios. Los jugadores siempre son del club, no de la plataforma. $30 USD por mes.<br><br>
+        Si tenés una cancha de pádel o conocés a alguien que tenga, me avisás 🙌
+      </div>
+      <div class="reddit-card-footer">
+        <span class="reddit-vote">▲ 432 upvotes</span>
+        <span class="reddit-vote">💬 89 comentarios</span>
+      </div>
+    </div>
+
+    <div class="reddit-rule">
+      <div class="reddit-rule-title">⚠ Lo que NO hacer en Reddit</div>
+      <div class="reddit-rule-text">
+        — No postear en semana 1 o 2 con cuenta nueva sin historial<br>
+        — No crosspostear el mismo post en 5 subreddits el mismo día<br>
+        — No responder críticas a la defensiva — Reddit premia la honestidad<br>
+        — No pedir upvotes explícitamente — es contra las reglas y te banean<br>
+        — No postear solo sobre padx. — también participá en temas que no te benefician directamente
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRODUCT HUNT
+══════════════════════════════════════════ -->
+<section class="section" id="ph">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" style="color:var(--ph-color)">Lanzamiento global</p>
+    <h2 class="section-title">Product Hunt</h2>
+    <p class="section-desc">PH no es para conseguir clientes de pádel. Es para validación pública, credibilidad y para que la comunidad indie hacker global te descubra. Necesita preparación de 4 a 6 semanas. Quemarlo antes de estar listo es peor que no lanzar.</p>
+  </div>
+
+  <div class="score-bar-wrap reveal">
+    <span class="score-bar-label">Importancia</span>
+    <div class="score-bar-track"><div class="score-bar-fill" style="width:80%;background:var(--ph-color)"></div></div>
+    <span class="score-bar-num" style="color:var(--ph-color)">8</span>
+    <span class="score-bar-note">/ 10 — Alto impacto si se hace bien</span>
+  </div>
+
+  <div class="ph-card reveal">
+    <div class="ph-card-top">
+      <div class="ph-logo">P.</div>
+      <div>
+        <div class="ph-name">padx.</div>
+        <div class="ph-tagline">Booking system for padel courts — no commissions, no intermediaries, your clients are yours</div>
+      </div>
+      <div class="ph-upvotes">
+        <div class="ph-up-btn">▲ 487 <span style="font-size:10px;color:var(--t3)">upvotes</span></div>
+      </div>
+    </div>
+    <div class="ph-card-body">
+      <strong style="color:var(--white)">Tagline (inglés, máximo 60 caracteres):</strong><br>
+      "Booking system for padel courts — your players, your rules"<br><br>
+      <strong style="color:var(--white)">Descripción corta:</strong><br>
+      padx. is a booking and payment system for padel court owners. No commission per reservation. No lock-in — your players always belong to you, not to the platform. Built in Argentina for the world's fastest-growing racket sport market.
+    </div>
+  </div>
+
+  <p style="font-size:10px;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin:32px 0 12px" class="reveal">Checklist de preparación — 6 semanas antes del lanzamiento</p>
+
+  <div class="reveal">
+    <div class="rules-grid" style="margin-bottom:24px;">
+      <div class="rule-card">
+        <div class="rule-card-icon">👤</div>
+        <div class="rule-card-title">Semanas 13–14</div>
+        <div class="rule-card-text">Crear cuenta en PH. Participar como usuario: upvotear productos, dejar comentarios genuinos. PH penaliza las cuentas nuevas que solo lanzan.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-icon">🎯</div>
+        <div class="rule-card-title">Semanas 15–16</div>
+        <div class="rule-card-text">Buscar un hunter con 500+ seguidores en PH que quiera postearlo. Se consigue por DM en X. La mayoría lo hace si el producto es bueno y el pitch es claro.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-icon">🖼</div>
+        <div class="rule-card-title">Semanas 16–17</div>
+        <div class="rule-card-text">Preparar los assets: logo, capturas del producto en alta calidad, GIF del flujo de reserva en 30 segundos, video demo opcional (puede ser screencast).</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-icon">📣</div>
+        <div class="rule-card-title">Semana 18</div>
+        <div class="rule-card-text">Aviso en X 48hs antes. "Lanzamos el martes. Si querés apoyar padx. en Product Hunt, te aviso cuando esté online." Recolectar respuestas.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-icon">🚀</div>
+        <div class="rule-card-title">Día del lanzamiento</div>
+        <div class="rule-card-text">Martes o miércoles. 12:01am hora San Francisco (16:01 ARG). Las primeras 2 horas son todo. Necesitás 50+ upvotes en las primeras 2 horas para entrar en "trending".</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-icon">💬</div>
+        <div class="rule-card-title">Durante el día</div>
+        <div class="rule-card-text">Responder cada comentario de PH. Agradecer. Si alguien critica algo, responder con honestidad. La comunidad de PH premia la autenticidad más que la perfección.</div>
+      </div>
+    </div>
+
+    <div class="ph-checklist">
+      <div style="font-size:11px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Estado del checklist — semana 7 (ahora)</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-ok">✓</div> MVP definido con wireframes y funcionalidades claras</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-ok">✓</div> Stack tecnológico cerrado</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-ok">✓</div> Identidad de marca definida (padx., colores, tipografía)</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-no">✗</div> Cuenta de X creada con 200+ seguidores relevantes</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-no">✗</div> MVP funcionando con al menos 1 cliente real</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-no">✗</div> Cuenta de Product Hunt creada y activa</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-no">✗</div> Hunter con seguidores contactado y confirmado</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-no">✗</div> Assets visuales preparados (capturas, GIF, descripción en inglés)</div>
+      <div class="ph-check"><div class="ph-check-icon ph-check-no">✗</div> Comunidad en X lista para votar el día del lanzamiento</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CRONOGRAMA
+══════════════════════════════════════════ -->
+<section class="section" id="timeline">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" style="color:var(--green)">Integrado al roadmap técnico</p>
+    <h2 class="section-title">Cronograma</h2>
+    <p class="section-desc">Cuándo hacer qué en cada red social, integrado con el desarrollo del producto. La comunicación empieza cuando tenés algo que mostrar — no antes.</p>
+  </div>
+
+  <div class="timeline-wrap reveal">
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S1–S6</div><div class="tl-week-hrs">Construir</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:var(--surface3);color:var(--t3)">silencio</span>
+        <div class="tl-title">Cabeza abajo construyendo</div>
+        <div class="tl-desc">Cero redes sociales. Cero distracciones. Si querés crear las cuentas para reservar el handle (@mateo_padx o similar), hacelo — pero no postees nada todavía. No tenés nada que mostrar.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S7</div><div class="tl-week-hrs">Lanzar X</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:rgba(231,233,234,.08);color:var(--x-color)">X / Twitter</span>
+        <div class="tl-title">Primer post en X — arrancar el build in public</div>
+        <div class="tl-desc">Creás la cuenta, hacés el post de presentación (ver ejemplo "primer día de build in public"), y arrancás el ritmo de 3 posts por semana. A esta altura ya tenés la agenda pública funcionando — suficiente para una captura.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S8–S11</div><div class="tl-week-hrs">Crecer X</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:rgba(231,233,234,.08);color:var(--x-color)">X / Twitter</span>
+        <div class="tl-title">Construir audiencia mientras construís el producto</div>
+        <div class="tl-desc">3 posts por semana. Mezcla de español e inglés. Capturas del producto, decisiones técnicas, conversaciones con dueños de canchas. Objetivo: 200 seguidores relevantes antes del primer post de Reddit.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S12–S13</div><div class="tl-week-hrs">Reddit</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:rgba(255,69,0,.08);color:var(--reddit-color)">Reddit</span>
+        <div class="tl-title">Primer post en Reddit — con números reales</div>
+        <div class="tl-desc">Con el primer cliente pagando y al menos 2 semanas de historial de cuenta, hacés el post en r/indiehackers. "12 weeks building a SaaS in Argentina — first paying client". Números concretos. Sin hype.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S14–S17</div><div class="tl-week-hrs">Prep PH</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:rgba(218,85,47,.08);color:var(--ph-color)">Product Hunt</span>
+        <div class="tl-title">Preparación del lanzamiento en PH</div>
+        <div class="tl-desc">Crear cuenta en PH y participar. Buscar hunter. Preparar assets visuales. Aviso en X 48hs antes del lanzamiento. Construir la lista de gente que va a votar el día D.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S18–S19</div><div class="tl-week-hrs">Lanzar</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:rgba(218,85,47,.12);color:var(--ph-color)">Product Hunt</span>
+        <div class="tl-title">Lanzamiento en Product Hunt</div>
+        <div class="tl-desc">Martes o miércoles, 12:01am SF. Responder cada comentario durante todo el día. Postear actualizaciones en X con el contador de upvotes. Si llegás al top 5 del día, es noticia para el siguiente post.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-week"><div class="tl-week-num">S20+</div><div class="tl-week-hrs">Escala</div></div>
+      <div class="tl-content">
+        <span class="tl-tag" style="background:var(--green-glow);color:var(--green)">todos</span>
+        <div class="tl-title">El roadmap lo dictan los clientes</div>
+        <div class="tl-desc">Con 10 clientes y el lanzamiento en PH hecho, el contenido se escribe solo. Monthly updates, posts de Reddit con métricas reales, expansión a otros países de LATAM si la demanda aparece.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <strong>La regla más importante de toda esta estrategia:</strong> primero construís, después comunicás. Una semana de build in public sin producto es spam. Una semana de build in public con capturas reales, errores honestos y números concretos es contenido que la gente comparte.
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">padx<span>.</span></div>
+    <p style="font-size:11px;color:var(--t3);margin-top:4px;">Estrategia de comunicación 2026</p>
+  </div>
+  <div class="footer-meta">
+    Mateo · Mar del Plata<br>
+    Confidencial · Mayo 2026
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, {threshold:.06});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id'); });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#'+current); });
+});
+</script>
+</body>
+</html>

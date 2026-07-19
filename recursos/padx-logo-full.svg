@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- background transparente -->
+
+  <!-- símbolo: rectángulo + triángulo -->
+  <rect x="20" y="0" width="60" height="48" fill="#ffffff"/>
+  <polygon points="20,48 80,48 20,96" fill="#4ade80"/>
+
+  <!-- wordmark: "padx" en blanco + "." en verde -->
+  <!-- Syne 800 embebida via text (fallback system sans si no se carga) -->
+  <text
+    x="100"
+    y="66"
+    font-family="Syne, system-ui, sans-serif"
+    font-weight="800"
+    font-size="64"
+    letter-spacing="-2"
+    fill="#ffffff"
+  >padx</text>
+  <text
+    x="291"
+    y="66"
+    font-family="Syne, system-ui, sans-serif"
+    font-weight="800"
+    font-size="64"
+    fill="#4ade80"
+  >.</text>
+</svg>

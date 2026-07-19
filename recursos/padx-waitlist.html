@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>padx. — Tu primera cancha digital</title>
+<meta name="description" content="Sistema de reservas para canchas de pádel hecho en Argentina. Sin comisión por turno. Anotate en la lista de espera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────── */
+:root {
+  --bg:          #0a0a0a;
+  --surface:     #111111;
+  --surface2:    #181818;
+  --border:      rgba(255,255,255,0.07);
+  --border2:     rgba(255,255,255,0.13);
+  --green:       #4ade80;
+  --green-deep:  #16a34a;
+  --green-glow:  rgba(74,222,128,0.10);
+  --green-glow2: rgba(74,222,128,0.05);
+  --white:       #ffffff;
+  --t1:          rgba(255,255,255,0.95);
+  --t2:          rgba(255,255,255,0.55);
+  --t3:          rgba(255,255,255,0.28);
+  --t4:          rgba(255,255,255,0.08);
+  --red:         #f87171;
+  --display:     'Syne', sans-serif;
+  --mono:        'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green-deep); border-radius: 2px; }
+
+/* ─── NAV ─────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(10,10,10,0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+.nav-wordmark {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.nav-wordmark span { color: var(--green); }
+.nav-cta {
+  font-size: 11px;
+  color: var(--t3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  font-family: var(--mono);
+  padding: 0;
+}
+.nav-cta:hover { color: var(--green); }
+
+/* ─── HERO ────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* grid background */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* radial glow top-right */
+.hero-glow {
+  position: absolute;
+  top: -160px; right: -160px;
+  width: 540px; height: 540px;
+  background: radial-gradient(circle, rgba(74,222,128,0.09) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+/* big logo watermark */
+.hero-watermark {
+  position: absolute;
+  right: 80px;
+  bottom: 60px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.05s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--green);
+  display: block;
+}
+
+.hero-headline {
+  font-family: var(--display);
+  font-size: clamp(52px, 8.5vw, 104px);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -3px;
+  color: var(--white);
+  margin-bottom: 0;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
+}
+.hero-headline .green { color: var(--green); }
+
+.hero-tagline {
+  font-family: var(--display);
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 600;
+  color: var(--t2);
+  margin-top: 20px;
+  margin-bottom: 32px;
+  line-height: 1.3;
+  max-width: 560px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.18s forwards;
+}
+
+.hero-body {
+  font-size: 13px;
+  color: var(--t3);
+  max-width: 460px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.25s forwards;
+}
+
+/* ─── WAITLIST FORM ───────────────────────────── */
+.form-wrap {
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.32s forwards;
+}
+
+.form-row {
+  display: flex;
+  gap: 0;
+  max-width: 460px;
+  border: 0.5px solid var(--border2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.form-row:focus-within {
+  border-color: rgba(74,222,128,0.5);
+  box-shadow: 0 0 0 3px rgba(74,222,128,0.06);
+}
+
+.form-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 13px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t1);
+  min-width: 0;
+}
+.form-input::placeholder { color: var(--t3); }
+
+.form-btn {
+  background: var(--green);
+  color: #0a0a0a;
+  border: none;
+  padding: 13px 20px;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.form-btn:hover { opacity: 0.88; }
+.form-btn:active { transform: scale(0.98); }
+.form-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.form-meta {
+  margin-top: 12px;
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.04em;
+}
+
+/* States */
+.form-success {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: 460px;
+  background: var(--green-glow);
+  border: 0.5px solid rgba(74,222,128,0.2);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 12px;
+  color: var(--t2);
+}
+.form-success .check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(74,222,128,0.15);
+  border: 1px solid rgba(74,222,128,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.form-error {
+  display: none;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--red);
+}
+
+/* Badge de anotados */
+.signup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--t3);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.28s forwards;
+}
+.signup-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ─── DOLORES ─────────────────────────────────── */
+.section {
+  padding: 80px;
+  border-top: 0.5px solid var(--border);
+  position: relative;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 16px; height: 1px;
+  background: var(--green);
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 40px;
+  max-width: 520px;
+  line-height: 1.15;
+}
+
+/* Dolores: tarjetas estrechas con número grande */
+.dolores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 0.5px solid var(--border2);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dolor-card {
+  background: var(--surface);
+  padding: 32px 28px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+.dolor-card:hover { background: var(--surface2); }
+
+.dolor-num {
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--green);
+  opacity: 0.10;
+  line-height: 1;
+  margin-bottom: -12px;
+  display: block;
+  user-select: none;
+}
+.dolor-icon {
+  font-size: 22px;
+  margin-bottom: 14px;
+  display: block;
+}
+.dolor-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.dolor-body {
+  font-size: 12px;
+  color: var(--t2);
+  line-height: 1.75;
+}
+.dolor-stat {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--green);
+  background: var(--green-glow);
+  border: 0.5px solid rgba(74,222,128,0.2);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+/* ─── DIFERENCIADORES ─────────────────────────── */
+.difs-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.difs-left { /* headline column */ }
+.difs-left .section-title { margin-bottom: 0; }
+.difs-left .difs-note {
+  font-size: 13px;
+  color: var(--t3);
+  line-height: 1.75;
+  margin-top: 20px;
+  max-width: 360px;
+}
+
+.difs-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dif-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px 22px;
+  background: var(--surface);
+  border-radius: 0;
+  border: 0.5px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+  cursor: default;
+}
+.difs-right > .dif-row:first-child { border-radius: 12px 12px 0 0; }
+.difs-right > .dif-row:last-child  { border-radius: 0 0 12px 12px; }
+.dif-row:hover {
+  background: var(--surface2);
+  border-color: rgba(74,222,128,0.15);
+}
+.dif-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--green-glow);
+  border: 1px solid rgba(74,222,128,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.dif-text-title {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.dif-text-body {
+  font-size: 12px;
+  color: var(--t2);
+  line-height: 1.7;
+}
+
+/* ─── PITCH FINAL ─────────────────────────────── */
+.pitch-section {
+  padding: 80px;
+  border-top: 0.5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.pitch-section::after {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(circle, rgba(74,222,128,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.pitch-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+.pitch-quote {
+  font-family: var(--display);
+  font-size: clamp(22px, 3.5vw, 38px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.pitch-quote em { color: var(--green); font-style: normal; }
+.pitch-body {
+  font-size: 13px;
+  color: var(--t3);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* repite el form */
+.pitch-form-row {
+  display: flex;
+  gap: 0;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 0.5px solid var(--border2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.pitch-form-row:focus-within {
+  border-color: rgba(74,222,128,0.5);
+  box-shadow: 0 0 0 3px rgba(74,222,128,0.06);
+}
+.pitch-meta {
+  margin-top: 12px;
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.04em;
+}
+
+/* ─── FOOTER ──────────────────────────────────── */
+footer {
+  border-top: 0.5px solid var(--border);
+  padding: 32px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-logo-text {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--t2);
+  letter-spacing: -0.3px;
+}
+.footer-logo-text span { color: var(--green); }
+.footer-meta {
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.06em;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* ─── ANIMATIONS ──────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .hero { padding: 80px 24px 64px; }
+  .hero-headline { letter-spacing: -2px; }
+  .section { padding: 60px 24px; }
+  .pitch-section { padding: 60px 24px; }
+  footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  .footer-meta { text-align: center; }
+  .dolores-grid { grid-template-columns: 1fr; }
+  .difs-layout { grid-template-columns: 1fr; }
+  .difs-left .section-title { margin-bottom: 24px; }
+  .hero-watermark { display: none; }
+}
+@media (max-width: 520px) {
+  .form-row { flex-direction: column; border-radius: 8px; }
+  .form-btn { border-radius: 0 0 7px 7px; padding: 13px; text-align: center; }
+  .pitch-form-row { flex-direction: column; border-radius: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-eyebrow, .hero-headline, .hero-tagline, .hero-body,
+  .form-wrap, .signup-badge { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg width="16" height="20" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+      <rect x="20" y="0" width="60" height="48" fill="white"/>
+      <polygon points="20,48 80,48 20,96" fill="#4ade80"/>
+    </svg>
+    <span class="nav-wordmark">padx<span>.</span></span>
+  </a>
+  <button class="nav-cta" onclick="document.getElementById('email-hero').focus()">
+    Anotarme →
+  </button>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <svg class="hero-watermark" width="340" height="408" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+    <rect x="20" y="0" width="60" height="48" fill="white"/>
+    <polygon points="20,48 80,48 20,96" fill="#4ade80"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Próximamente · Mar del Plata</p>
+
+    <h1 class="hero-headline">
+      Tu primera<br>cancha<br><span class="green">digital.</span>
+    </h1>
+
+    <p class="hero-tagline">
+      Sistema de reservas para canchas de pádel hecho en Argentina.
+    </p>
+
+    <p class="hero-body">
+      Sin comisión por turno. Sin intermediarios.<br>
+      Tus clientes siempre son tuyos.
+    </p>
+
+    <div class="signup-badge">
+      <span class="signup-badge-dot" aria-hidden="true"></span>
+      Complejos de Mar del Plata ya anotados
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-row" id="form-hero-wrap">
+        <input
+          id="email-hero"
+          class="form-input"
+          type="email"
+          placeholder="tu@email.com"
+          autocomplete="email"
+          aria-label="Tu email"
+          required
+        >
+        <button class="form-btn" onclick="submitWaitlist('email-hero', 'form-hero-wrap', 'success-hero', 'error-hero')">
+          Avisame cuando esté listo
+        </button>
+      </div>
+      <div id="success-hero" class="form-success">
+        <div class="check" aria-hidden="true">✓</div>
+        <span>¡Listo! Te avisamos antes del lanzamiento.</span>
+      </div>
+      <p id="error-hero" class="form-error" role="alert"></p>
+      <p class="form-meta">Sin spam. Te escribimos una sola vez cuando lancemos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOLORES ───────────────────────────────────── -->
+<section class="section">
+  <p class="section-eyebrow reveal">El problema</p>
+  <h2 class="section-title reveal">¿Te suena esto?</h2>
+
+  <div class="dolores-grid">
+
+    <div class="dolor-card reveal">
+      <span class="dolor-num" aria-hidden="true">01</span>
+      <span class="dolor-icon" aria-hidden="true">📱</span>
+      <div class="dolor-title">El teléfono que no para</div>
+      <p class="dolor-body">
+        Son las 11 de la noche y seguís contestando WhatsApps de turnos. Cuando no podés atender, la reserva se la lleva la cancha de enfrente.
+      </p>
+      <span class="dolor-stat">1–3 turnos perdidos por día</span>
+    </div>
+
+    <div class="dolor-card reveal">
+      <span class="dolor-num" aria-hidden="true">02</span>
+      <span class="dolor-icon" aria-hidden="true">🚪</span>
+      <div class="dolor-title">El no-show que no avisa</div>
+      <p class="dolor-body">
+        Turno confirmado, cancha lista, jugador que no aparece. Sin pago anticipado no hay forma de recuperar ese ingreso.
+      </p>
+      <span class="dolor-stat">Cancha vacía = plata perdida</span>
+    </div>
+
+    <div class="dolor-card reveal">
+      <span class="dolor-num" aria-hidden="true">03</span>
+      <span class="dolor-icon" aria-hidden="true">📋</span>
+      <div class="dolor-title">Horas en gestión pura</div>
+      <p class="dolor-body">
+        Anotás en papel, pasás a la planilla, contestás en WhatsApp, confirmás de vuelta. Tres a cinco horas del día en tareas que no generan valor.
+      </p>
+      <span class="dolor-stat">3–5 hs/día de administración</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── DIFERENCIADORES ───────────────────────────── -->
+<section class="section">
+  <div class="difs-layout">
+    <div class="difs-left reveal">
+      <p class="section-eyebrow">La diferencia</p>
+      <h2 class="section-title">Lo que los otros no pueden decirte</h2>
+      <p class="difs-note">
+        ATC te cobra en pesos. Playtomic se queda con tus clientes. Con padx. el negocio es tuyo de principio a fin.
+      </p>
+    </div>
+
+    <div class="difs-right">
+      <div class="dif-row reveal">
+        <div class="dif-check" aria-hidden="true">✓</div>
+        <div>
+          <div class="dif-text-title">Sin comisión por turno</div>
+          <p class="dif-text-body">Precio fijo en USD por mes. A mayor cantidad de reservas, no pagás más. Tu éxito no le cuesta dinero extra.</p>
+        </div>
+      </div>
+      <div class="dif-row reveal">
+        <div class="dif-check" aria-hidden="true">✓</div>
+        <div>
+          <div class="dif-text-title">Tus clientes son tuyos</div>
+          <p class="dif-text-body">Los jugadores reservan desde el link de tu cancha, no desde una plataforma de terceros. La base de datos siempre es tuya.</p>
+        </div>
+      </div>
+      <div class="dif-row reveal">
+        <div class="dif-check" aria-hidden="true">✓</div>
+        <div>
+          <div class="dif-text-title">MercadoPago nativo</div>
+          <p class="dif-text-body">Integración real con MercadoPago. Cobro anticipado, seña configurable, garantía de turno. Sin intermediarios en el pago.</p>
+        </div>
+      </div>
+      <div class="dif-row reveal">
+        <div class="dif-check" aria-hidden="true">✓</div>
+        <div>
+          <div class="dif-text-title">Soporte humano, en rioplatense</div>
+          <p class="dif-text-body">WhatsApp directo con quien construyó el producto. Respuesta en minutos, no en tickets de 48hs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PITCH FINAL ───────────────────────────────── -->
+<section class="pitch-section">
+  <div class="pitch-inner reveal">
+    <p class="pitch-quote">
+      "Tu cancha reserva sola<br>mientras vos <em>tomás mate.</em>"
+    </p>
+    <p class="pitch-body">
+      padx. está en construcción. Si tenés una cancha en Mar del Plata o en cualquier parte del país y querés ser de los primeros — anotate acá y te contactamos antes del lanzamiento.
+    </p>
+
+    <div class="pitch-form-row" id="form-pitch-wrap">
+      <input
+        id="email-pitch"
+        class="form-input"
+        type="email"
+        placeholder="tu@email.com"
+        autocomplete="email"
+        aria-label="Tu email"
+        required
+        style="border:none;outline:none;background:transparent;"
+      >
+      <button class="form-btn" onclick="submitWaitlist('email-pitch', 'form-pitch-wrap', 'success-pitch', 'error-pitch')">
+        Anotarme →
+      </button>
+    </div>
+    <div id="success-pitch" class="form-success" style="max-width:420px;margin:0 auto;">
+      <div class="check" aria-hidden="true">✓</div>
+      <span>¡Listo! Te avisamos antes del lanzamiento.</span>
+    </div>
+    <p id="error-pitch" class="form-error" role="alert" style="text-align:center;"></p>
+    <p class="pitch-meta">Sin spam. Una sola vez cuando lancemos.</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────── -->
+<footer>
+  <div style="display:flex;align-items:center;gap:9px;">
+    <svg width="14" height="17" viewBox="0 0 80 96" fill="none" aria-hidden="true">
+      <rect x="20" y="0" width="60" height="48" fill="white"/>
+      <polygon points="20,48 80,48 20,96" fill="#4ade80"/>
+    </svg>
+    <span class="footer-logo-text">padx<span>.</span></span>
+  </div>
+  <div class="footer-meta">
+    Sistema de reservas para canchas de pádel<br>
+    Hecho en Mar del Plata, Argentina
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────────── -->
+<script>
+/* ── Scroll reveal ─────────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── Waitlist submit ───────────────────────────── */
+async function submitWaitlist(inputId, formWrapId, successId, errorId) {
+  const input = document.getElementById(inputId);
+  const formWrap = document.getElementById(formWrapId);
+  const successEl = document.getElementById(successId);
+  const errorEl = document.getElementById(errorId);
+  const btn = formWrap.querySelector('.form-btn');
+
+  const email = input.value.trim();
+  errorEl.style.display = 'none';
+  errorEl.textContent = '';
+
+  if (!email || !email.includes('@')) {
+    errorEl.textContent = 'Ingresá un email válido.';
+    errorEl.style.display = 'block';
+    input.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Guardando...';
+
+  try {
+    /*
+     * ─────────────────────────────────────────────────────────────────
+     * INTEGRACIÓN: reemplazá este bloque con tu endpoint real.
+     *
+     * OPCIÓN A — Vercel Serverless Function (recomendado):
+     *   POST /api/waitlist  →  { email }
+     *   La función guarda en Resend Audiences con la API key en env vars.
+     *
+     * OPCIÓN B — Formspree (cero backend, plug & play):
+     *   const res = await fetch('https://formspree.io/f/TU_ID', {
+     *     method: 'POST',
+     *     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+     *     body: JSON.stringify({ email })
+     *   });
+     *
+     * OPCIÓN C — Resend Audiences directo (solo para pruebas locales):
+     *   No exponer la API key en producción.
+     * ─────────────────────────────────────────────────────────────────
+     */
+    const res = await fetch('/api/waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+
+    if (!res.ok) throw new Error('Error del servidor');
+
+    // Éxito
+    formWrap.style.display = 'none';
+    successEl.style.display = 'flex';
+
+    // Actualizar el badge de "ya anotados" si querés
+    // const badge = document.querySelector('.signup-badge');
+
+  } catch (err) {
+    // Fallback visual en caso de error
+    btn.disabled = false;
+    btn.textContent = 'Avisame cuando esté listo';
+    errorEl.textContent = 'Algo salió mal. Mandame un WhatsApp directamente.';
+    errorEl.style.display = 'block';
+  }
+}
+
+/* ── Enter key submit ──────────────────────────── */
+document.querySelectorAll('.form-input').forEach(input => {
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const btn = input.closest('[id]')?.querySelector('.form-btn') ||
+                  input.parentElement.querySelector('.form-btn');
+      if (btn) btn.click();
+    }
+  });
+});
+</script>
+
+</body>
+</html>

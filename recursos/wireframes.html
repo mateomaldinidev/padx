@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>padx. — Wireframes completos 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── VARIABLES ───────────────────────────────── */
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #181818;
+  --surface3: #1f1f1f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --green: #4ade80;
+  --green-deep: #16a34a;
+  --green-glow: rgba(74,222,128,0.10);
+  --white: #ffffff;
+  --t1: rgba(255,255,255,0.95);
+  --t2: rgba(255,255,255,0.55);
+  --t3: rgba(255,255,255,0.28);
+  --t4: rgba(255,255,255,0.09);
+  --red: #f87171;
+  --amber: #fbbf24;
+  --display: 'Syne', sans-serif;
+  --mono: 'Space Mono', monospace;
+  --sidebar-w: 260px;
+  --nav-h: 56px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--t1);font-family:var(--mono);font-size:13px;line-height:1.6;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--green-deep);border-radius:2px;}
+
+/* ─── INDEX NAV ───────────────────────────────── */
+#index-panel {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 0.5px solid var(--border2);
+  overflow-y: auto;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+.index-logo {
+  padding: 20px 20px 16px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.index-logo-mark {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.index-logo-mark span{color:var(--green);}
+.index-subtitle {
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.08em;
+  padding: 12px 20px 8px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.index-group {
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.index-group-label {
+  font-size: 9px;
+  color: var(--green);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 20px 4px;
+}
+.index-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 20px;
+  font-size: 11px;
+  color: var(--t2);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+}
+.index-link:hover, .index-link.active {
+  background: var(--t4);
+  color: var(--green);
+}
+.index-link-code {
+  font-size: 9px;
+  color: var(--t3);
+  min-width: 28px;
+}
+
+/* ─── MAIN CONTENT ────────────────────────────── */
+#main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+
+/* ─── SCREEN WRAPPER ──────────────────────────── */
+.screen {
+  min-height: 100vh;
+  border-bottom: 2px solid var(--border2);
+  position: relative;
+  scroll-margin-top: 0;
+}
+.screen-label {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid var(--border2);
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.screen-label-code {
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 0.14em;
+  font-family: var(--mono);
+  min-width: 36px;
+}
+.screen-label-name {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+.screen-label-surface {
+  font-size: 9px;
+  color: var(--t3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-left: auto;
+  border: 0.5px solid var(--border2);
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+.screen-body {
+  padding: 40px 32px 64px;
+  max-width: 880px;
+}
+
+/* ─── SHARED COMPONENTS ───────────────────────── */
+
+/* Admin chrome */
+.admin-chrome {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 42px);
+}
+.admin-topbar {
+  height: 52px;
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--border2);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.admin-topbar-logo {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.4px;
+}
+.admin-topbar-logo span{color:var(--green);}
+.admin-topbar-club {
+  font-size: 12px;
+  color: var(--t3);
+  border-left: 0.5px solid var(--border2);
+  padding-left: 16px;
+}
+.admin-topbar-avatar {
+  margin-left: auto;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--green-glow);
+  border: 0.5px solid rgba(74,222,128,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  cursor: pointer;
+}
+.admin-layout {
+  display: flex;
+  flex: 1;
+}
+.admin-sidebar {
+  width: 200px;
+  background: var(--surface);
+  border-right: 0.5px solid var(--border);
+  flex-shrink: 0;
+  padding: 16px 0;
+}
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 12px;
+  color: var(--t2);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border-radius: 0;
+}
+.admin-nav-item:hover { background: var(--t4); color: var(--t1); }
+.admin-nav-item.active { color: var(--green); background: var(--green-glow); }
+.admin-nav-icon { font-size: 14px; width: 18px; text-align: center; }
+.admin-content {
+  flex: 1;
+  padding: 28px 32px;
+  overflow: auto;
+}
+
+/* Cards */
+.card {
+  background: var(--surface2);
+  border: 0.5px solid var(--border2);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.card-sm {
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+/* Inputs */
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.input {
+  width: 100%;
+  background: var(--surface3);
+  border: 0.5px solid var(--border2);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t1);
+  outline: none;
+}
+.input:focus { border-color: rgba(74,222,128,0.4); }
+.input-group { display: flex; gap: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  border: none;
+  white-space: nowrap;
+}
+.btn:hover { opacity: 0.85; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--green); color: #0a0a0a; }
+.btn-secondary { background: transparent; border: 0.5px solid var(--border2); color: var(--t2); }
+.btn-danger { background: rgba(248,113,113,0.12); border: 0.5px solid rgba(248,113,113,0.3); color: var(--red); }
+.btn-ghost { background: var(--t4); color: var(--t2); }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+.btn-lg { padding: 12px 24px; font-size: 13px; }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.badge-green { background: rgba(74,222,128,0.12); color: var(--green); border: 0.5px solid rgba(74,222,128,0.25); }
+.badge-gray { background: var(--t4); color: var(--t3); border: 0.5px solid var(--border); }
+.badge-amber { background: rgba(251,191,36,0.1); color: var(--amber); border: 0.5px solid rgba(251,191,36,0.25); }
+.badge-red { background: rgba(248,113,113,0.1); color: var(--red); border: 0.5px solid rgba(248,113,113,0.25); }
+
+/* Section title */
+.sec-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+.sec-sub {
+  font-size: 11px;
+  color: var(--t3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.divider {
+  height: 0.5px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.toggle-info p { font-size: 12px; color: var(--t1); }
+.toggle-info span { font-size: 11px; color: var(--t3); }
+.toggle {
+  width: 36px; height: 20px;
+  background: var(--green);
+  border-radius: 100px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.toggle::after {
+  content:'';
+  position: absolute;
+  top: 3px; left: 18px;
+  width: 14px; height: 14px;
+  background: #0a0a0a;
+  border-radius: 50%;
+  transition: left 0.2s;
+}
+.toggle.off { background: var(--surface3); }
+.toggle.off::after { left: 3px; }
+
+/* Grid helpers */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+
+/* Table */
+.table { width: 100%; border-collapse: collapse; }
+.table th {
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 0.5px solid var(--border2);
+}
+.table td {
+  padding: 11px 12px;
+  font-size: 12px;
+  color: var(--t2);
+  border-bottom: 0.5px solid var(--border);
+}
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--t4); }
+
+/* Stats row */
+.stat-card {
+  background: var(--surface2);
+  border: 0.5px solid var(--border2);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.stat-num {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 11px; color: var(--t3); }
+
+/* Slot grid */
+.slot-grid {
+  display: grid;
+  gap: 2px;
+}
+.slot-grid-header {
+  display: grid;
+  grid-template-columns: 56px repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.slot-day-label {
+  text-align: center;
+  font-size: 10px;
+  color: var(--t3);
+  padding: 6px 4px;
+  letter-spacing: 0.06em;
+}
+.slot-day-label.today { color: var(--green); }
+.slot-row {
+  display: grid;
+  grid-template-columns: 56px repeat(7, 1fr);
+  gap: 2px;
+}
+.slot-time {
+  font-size: 10px;
+  color: var(--t3);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+.slot {
+  height: 36px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  overflow: hidden;
+  padding: 0 4px;
+}
+.slot:hover { opacity: 0.8; }
+.slot-available { background: rgba(74,222,128,0.15); color: var(--green); border: 0.5px solid rgba(74,222,128,0.25); }
+.slot-occupied { background: var(--surface3); color: var(--t3); cursor: default; }
+.slot-occupied:hover { opacity: 1; }
+.slot-fixed { background: rgba(251,191,36,0.1); color: var(--amber); border: 0.5px solid rgba(251,191,36,0.2); cursor: default; }
+.slot-fixed:hover { opacity: 1; }
+
+/* Modal overlay */
+.modal-overlay {
+  background: rgba(0,0,0,0.7);
+  border-radius: 12px;
+  padding: 24px;
+  border: 0.5px solid var(--border2);
+  max-width: 440px;
+  position: relative;
+}
+.modal-title {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.modal-subtitle { font-size: 11px; color: var(--t3); margin-bottom: 20px; }
+
+/* Timeline */
+.timeline { padding-left: 24px; position: relative; }
+.timeline::before {
+  content:'';
+  position: absolute;
+  left: 6px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--green), transparent);
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 20px 16px;
+}
+.tl-item::before {
+  content:'';
+  position: absolute;
+  left: -18px; top: 5px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--green);
+}
+.tl-label { font-size: 9px; color: var(--green); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; }
+.tl-text { font-size: 12px; color: var(--t2); line-height: 1.6; }
+
+/* Tag pill */
+.tag { font-size: 10px; padding: 3px 9px; border-radius: 4px; border: 0.5px solid var(--border2); color: var(--t2); display: inline-block; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--t3);
+}
+.empty-icon { font-size: 32px; margin-bottom: 12px; }
+.empty-title { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--t2); margin-bottom: 6px; }
+.empty-body { font-size: 12px; line-height: 1.6; }
+
+/* Annotation */
+.annotation {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--t3);
+  border-left: 2px solid var(--border2);
+  padding-left: 10px;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Step indicator */
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 28px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--t3);
+}
+.step.active { color: var(--green); }
+.step.done { color: var(--t2); }
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.step.active .step-num { background: var(--green); color: #0a0a0a; border-color: var(--green); }
+.step.done .step-num { background: var(--t4); }
+.step-line { flex: 1; height: 0.5px; background: var(--border2); margin: 0 8px; min-width: 20px; }
+
+/* ─── PUBLIC CHROME ───────────────────────────── */
+.public-chrome {
+  background: var(--bg);
+  min-height: calc(100vh - 42px);
+}
+.public-header {
+  padding: 24px 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.club-logo-circle {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--green-glow);
+  border: 0.5px solid rgba(74,222,128,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green);
+  flex-shrink: 0;
+}
+.club-name { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--white); }
+.club-address { font-size: 11px; color: var(--t3); }
+
+/* ─── SECTION COMMENT ─────────────────────────── */
+.surface-divider {
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--border2);
+  border-top: 2px solid var(--green);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.surface-divider-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+}
+.surface-divider-desc {
+  font-size: 11px;
+  color: var(--t3);
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* Price tag */
+.price-tag {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+}
+.price-tag sub { font-size: 12px; font-weight: 400; color: var(--t3); font-family: var(--mono); }
+
+/* Note box */
+.note-box {
+  background: rgba(74,222,128,0.05);
+  border: 0.5px solid rgba(74,222,128,0.15);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 11px;
+  color: var(--t2);
+  line-height: 1.6;
+}
+
+/* Skeleton */
+.skel {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: skel-anim 1.4s infinite;
+  border-radius: 4px;
+}
+@keyframes skel-anim {
+  0%{background-position:200% 0;}
+  100%{background-position:-200% 0;}
+}
+
+/* ─── SETTINGS SECTION ────────────────────────── */
+.settings-section {
+  margin-bottom: 32px;
+}
+.settings-section-title {
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.settings-section-title::after {
+  content:'';
+  flex:1;
+  height:0.5px;
+  background: var(--border);
+}
+
+/* Cancha tabs */
+.cancha-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.cancha-tab {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  background: var(--surface2);
+  color: var(--t3);
+  border: 0.5px solid var(--border);
+  transition: all 0.15s;
+}
+.cancha-tab.active { background: var(--green-glow); color: var(--green); border-color: rgba(74,222,128,0.3); }
+
+/* Week nav */
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.week-nav-btn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 0.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--t2);
+}
+.week-label { font-size: 12px; color: var(--t1); }
+.week-today-btn { font-size: 10px; color: var(--green); padding: 3px 9px; border: 0.5px solid rgba(74,222,128,0.3); border-radius: 100px; cursor: pointer; }
+
+/* Onboarding */
+.onboard-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* Link styled */
+a.lnk { color: var(--green); text-decoration: none; font-size: 11px; }
+a.lnk:hover { text-decoration: underline; }
+
+/* Cancel policy line */
+.cancel-policy {
+  font-size: 11px;
+  color: var(--t3);
+  padding: 8px 12px;
+  background: var(--surface3);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+/* ─── ANIMATIONS ──────────────────────────────── */
+@keyframes fadeIn {
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.screen-body { animation: fadeIn 0.35s ease; }
+
+/* Scroll to top btn */
+#top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 36px; height: 36px;
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--t2);
+  z-index: 300;
+  transition: border-color 0.2s, color 0.2s;
+}
+#top-btn:hover { border-color: var(--green); color: var(--green); }
+
+/* Highlight active index link via scroll */
+.index-link { transition: all 0.15s; }
+
+/* Responsive */
+@media(max-width:900px){
+  #index-panel{display:none;}
+  #main{margin-left:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     INDEX PANEL
+═══════════════════════════════════════════════ -->
+<nav id="index-panel">
+  <div class="index-logo">
+    <svg width="16" height="19" viewBox="0 0 80 96" fill="none">
+      <rect x="20" y="0" width="60" height="48" fill="white"/>
+      <polygon points="20,48 80,48 20,96" fill="#4ade80"/>
+    </svg>
+    <span class="index-logo-mark">padx<span>.</span></span>
+  </div>
+  <p class="index-subtitle">Wireframes 2026 · 22 pantallas</p>
+
+  <div class="index-group">
+    <div class="index-group-label">A — Público (jugador)</div>
+    <a class="index-link" href="#A-01"><span class="index-link-code">A-01</span>Agenda pública del club</a>
+    <a class="index-link" href="#A-02"><span class="index-link-code">A-02</span>Modal de reserva</a>
+    <a class="index-link" href="#A-03"><span class="index-link-code">A-03</span>Reserva confirmada</a>
+    <a class="index-link" href="#A-04"><span class="index-link-code">A-04</span>Cancelación de turno</a>
+  </div>
+
+  <div class="index-group">
+    <div class="index-group-label">B — Admin (dueño)</div>
+    <a class="index-link" href="#B-01"><span class="index-link-code">B-01</span>Login</a>
+    <a class="index-link" href="#B-02"><span class="index-link-code">B-02</span>Recuperar contraseña</a>
+    <a class="index-link" href="#B-03"><span class="index-link-code">B-03</span>Dashboard / Hoy</a>
+    <a class="index-link" href="#B-04"><span class="index-link-code">B-04</span>Agenda del admin</a>
+    <a class="index-link" href="#B-05"><span class="index-link-code">B-05</span>Lista de reservas</a>
+    <a class="index-link" href="#B-06"><span class="index-link-code">B-06</span>Nueva reserva manual</a>
+    <a class="index-link" href="#B-07"><span class="index-link-code">B-07</span>Detalle de reserva</a>
+    <a class="index-link" href="#B-08"><span class="index-link-code">B-08</span>Detalle turno fijo</a>
+    <a class="index-link" href="#B-09"><span class="index-link-code">B-09</span>Confirmar cancelación</a>
+    <a class="index-link" href="#B-10"><span class="index-link-code">B-10</span>Nueva reserva fija</a>
+    <a class="index-link" href="#B-11"><span class="index-link-code">B-11</span>Configuración</a>
+    <a class="index-link" href="#B-12"><span class="index-link-code">B-12</span>Onboarding</a>
+  </div>
+
+  <div class="index-group">
+    <div class="index-group-label">C — Sistema</div>
+    <a class="index-link" href="#C-01"><span class="index-link-code">C-01</span>404</a>
+    <a class="index-link" href="#C-02"><span class="index-link-code">C-02</span>500 Error</a>
+    <a class="index-link" href="#C-03"><span class="index-link-code">C-03</span>Mantenimiento</a>
+    <a class="index-link" href="#C-04"><span class="index-link-code">C-04</span>Link expirado</a>
+    <a class="index-link" href="#C-05"><span class="index-link-code">C-05</span>Estados de carga</a>
+    <a class="index-link" href="#C-06"><span class="index-link-code">C-06</span>Email confirmación</a>
+  </div>
+</nav>
+
+<div id="main">
+
+<!-- ═══ SURFACE DIVIDER: PÚBLICO ═══ -->
+<div class="surface-divider">
+  <div>
+    <div class="surface-divider-title">A — Público</div>
+    <div style="font-size:11px;color:var(--t3);margin-top:2px;">Lo que ve el jugador · Sin login · Mobile-first</div>
+  </div>
+  <div class="surface-divider-desc">4 pantallas</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     A-01 · Agenda pública del club
+═══════════════════════════════════════════════ -->
+<div class="screen" id="A-01">
+  <div class="screen-label">
+    <span class="screen-label-code">A-01</span>
+    <span class="screen-label-name">Agenda pública del club</span>
+    <span style="font-size:10px;color:var(--t3);">padx.ar/complejo-central</span>
+    <span class="screen-label-surface">Público · Jugador</span>
+  </div>
+  <div class="public-chrome">
+    <div style="padding:24px 24px 0;">
+      <!-- Club header -->
+      <div class="public-header" style="padding:0 0 20px;border-bottom:0.5px solid var(--border);margin-bottom:20px;">
+        <div class="club-logo-circle">CC</div>
+        <div>
+          <div class="club-name">Complejo Central</div>
+          <div class="club-address">Av. Colón 2340 · Mar del Plata</div>
+        </div>
+      </div>
+
+      <!-- Cancha tabs -->
+      <div class="cancha-tabs">
+        <div class="cancha-tab active">Cancha 1</div>
+        <div class="cancha-tab">Cancha 2</div>
+        <div class="cancha-tab">Cancha Techada</div>
+      </div>
+
+      <!-- Week nav -->
+      <div class="week-nav">
+        <div class="week-nav-btn">‹</div>
+        <span class="week-label">19 – 25 mayo 2026</span>
+        <div class="week-nav-btn">›</div>
+        <span class="week-today-btn">Hoy</span>
+      </div>
+
+      <!-- Slot grid -->
+      <div class="slot-grid-header">
+        <div></div>
+        <div class="slot-day-label today">LUN<br><strong style="font-size:12px">19</strong></div>
+        <div class="slot-day-label">MAR<br><strong style="font-size:12px">20</strong></div>
+        <div class="slot-day-label">MIÉ<br><strong style="font-size:12px">21</strong></div>
+        <div class="slot-day-label">JUE<br><strong style="font-size:12px">22</strong></div>
+        <div class="slot-day-label">VIE<br><strong style="font-size:12px">23</strong></div>
+        <div class="slot-day-label">SÁB<br><strong style="font-size:12px">24</strong></div>
+        <div class="slot-day-label">DOM<br><strong style="font-size:12px">25</strong></div>
+      </div>
+
+      <!-- rows -->
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div class="slot-row">
+          <div class="slot-time">08:00</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$6.000</div>
+          <div class="slot slot-available">$6.000</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-time">09:30</div>
+          <div class="slot slot-fixed">Fijo</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$6.000</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-time">11:00</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-available">$4.500</div>
+          <div class="slot slot-fixed">Fijo</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$6.000</div>
+          <div class="slot slot-available">$6.000</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-time">18:00</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-occupied">Ocupado</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-time">19:30</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$8.000</div>
+          <div class="slot slot-occupied">Ocupado</div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-time">21:00</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-available">$5.500</div>
+          <div class="slot slot-occupied">Ocupado</div>
+          <div class="slot slot-available">$8.000</div>
+        </div>
+      </div>
+
+      <!-- Leyenda -->
+      <div style="display:flex;gap:20px;margin-top:16px;padding-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3);">
+          <div style="width:10px;height:10px;border-radius:2px;background:rgba(74,222,128,0.2);"></div> Disponible
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3);">
+          <div style="width:10px;height:10px;border-radius:2px;background:var(--surface3);"></div> Ocupado
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3);">
+          <div style="width:10px;height:10px;border-radius:2px;background:rgba(251,191,36,0.15);"></div> Turno fijo
+        </div>
+      </div>
+
+      <div style="text-align:center;padding:16px 0 24px;border-top:0.5px solid var(--border);">
+        <span style="font-size:10px;color:var(--t3);">Reservas gestionadas con <a class="lnk" href="#">padx.</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     A-02 · Modal de reserva
+═══════════════════════════════════════════════ -->
+<div class="screen" id="A-02">
+  <div class="screen-label">
+    <span class="screen-label-code">A-02</span>
+    <span class="screen-label-name">Modal de confirmación de reserva</span>
+    <span style="font-size:10px;color:var(--t3);">Abre al tocar un slot disponible</span>
+    <span class="screen-label-surface">Público · Jugador</span>
+  </div>
+  <div class="screen-body">
+    <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;">
+      <!-- Context: agenda atras -->
+      <div style="flex:1;min-width:240px;opacity:0.35;pointer-events:none;">
+        <div style="font-size:10px;color:var(--t3);margin-bottom:8px;letter-spacing:0.1em;">FONDO — agenda</div>
+        <div style="background:var(--surface2);border-radius:8px;padding:12px;font-size:11px;color:var(--t3);">
+          Cancha 1 · Mar 20 · 19:30 hs
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div class="modal-overlay" style="flex:1;min-width:300px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+          <div>
+            <div class="modal-title">Confirmar reserva</div>
+            <div class="modal-subtitle">Cancha 1 · Martes 20 mayo · 19:30 hs</div>
+          </div>
+          <div style="cursor:pointer;color:var(--t3);font-size:18px;line-height:1;">×</div>
+        </div>
+
+        <!-- Resumen turno -->
+        <div class="card-sm" style="margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Cancha</div>
+              <div style="font-size:12px;color:var(--t1);">Cancha 1</div>
+            </div>
+            <div>
+              <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Duración</div>
+              <div style="font-size:12px;color:var(--t1);">90 minutos</div>
+            </div>
+            <div>
+              <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Día y hora</div>
+              <div style="font-size:12px;color:var(--t1);">Mar 20/05 · 19:30</div>
+            </div>
+            <div>
+              <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Precio</div>
+              <div style="font-size:12px;color:var(--green);font-weight:700;">$5.500</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seña info -->
+        <div class="note-box" style="margin-bottom:16px;">
+          Seña requerida: <strong style="color:var(--white);">$2.750</strong> (50%) · Resto en cancha
+        </div>
+
+        <!-- Formulario -->
+        <div class="field">
+          <label>Nombre completo *</label>
+          <input class="input" type="text" placeholder="Juan Pérez" value="Lucas Fernández">
+        </div>
+        <div class="field">
+          <label>WhatsApp *</label>
+          <input class="input" type="tel" placeholder="+54 9 223 000 0000" value="+54 9 223 456 7890">
+        </div>
+        <div class="field">
+          <label>Email <span style="color:var(--t3)">(opcional)</span></label>
+          <input class="input" type="email" placeholder="tu@email.com">
+        </div>
+
+        <div class="cancel-policy" style="margin-bottom:16px;">
+          📋 Podés cancelar hasta 2 horas antes sin cargo.
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-primary" style="flex:1;">Confirmar y pagar →</button>
+          <button class="btn btn-secondary">Volver</button>
+        </div>
+        <p class="annotation">Al confirmar, vas a ser redirigido a MercadoPago</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     A-03 · Reserva confirmada
+═══════════════════════════════════════════════ -->
+<div class="screen" id="A-03">
+  <div class="screen-label">
+    <span class="screen-label-code">A-03</span>
+    <span class="screen-label-name">Reserva confirmada (éxito)</span>
+    <span style="font-size:10px;color:var(--t3);">Post-pago en MercadoPago</span>
+    <span class="screen-label-surface">Público · Jugador</span>
+  </div>
+  <div class="screen-body" style="max-width:460px;">
+    <div style="text-align:center;padding:40px 0 32px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--green-glow);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;">✓</div>
+      <h2 style="font-family:var(--display);font-size:26px;font-weight:800;color:var(--white);margin-bottom:6px;">¡Reserva confirmada!</h2>
+      <p style="font-size:12px;color:var(--t3);">Te esperamos en el complejo.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Club</div>
+          <div style="font-size:12px;color:var(--t1);">Complejo Central</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Cancha</div>
+          <div style="font-size:12px;color:var(--t1);">Cancha 1</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Día y hora</div>
+          <div style="font-size:12px;color:var(--t1);">Mar 20 mayo · 19:30 hs</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;">Duración</div>
+          <div style="font-size:12px;color:var(--t1);">90 minutos</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;color:var(--t3);">Seña abonada</span>
+        <span style="font-size:14px;font-weight:700;color:var(--green);">$2.750</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <span style="font-size:11px;color:var(--t3);">Resta pagar en cancha</span>
+        <span style="font-size:13px;color:var(--t2);">$2.750</span>
+      </div>
+    </div>
+
+    <div class="card-sm" style="margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+      <div style="font-size:20px;">📍</div>
+      <div>
+        <div style="font-size:12px;color:var(--t1);">Av. Colón 2340 · Mar del Plata</div>
+        <a class="lnk" href="#">Ver en Google Maps →</a>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-bottom:20px;">
+      📱 Vas a recibir un recordatorio por WhatsApp 2 horas antes de tu turno.
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-secondary btn-sm">📅 Agregar al calendario</button>
+      <a class="lnk" href="#A-01" style="display:flex;align-items:center;font-size:11px;color:var(--t3);">← Volver a la agenda</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     A-04 · Cancelación del jugador
+═══════════════════════════════════════════════ -->
+<div class="screen" id="A-04">
+  <div class="screen-label">
+    <span class="screen-label-code">A-04</span>
+    <span class="screen-label-name">Cancelación de reserva (jugador)</span>
+    <span style="font-size:10px;color:var(--t3);">Acceso por link con token · padx.ar/cancelar/[token]</span>
+    <span class="screen-label-surface">Público · Jugador</span>
+  </div>
+  <div class="screen-body" style="max-width:460px;">
+    <div style="margin-bottom:24px;">
+      <div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px;">Cancelar turno</div>
+      <div style="font-size:11px;color:var(--t3);">Este link es de uso único.</div>
+    </div>
+
+    <!-- Resumen turno a cancelar -->
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Tu reserva</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <div style="font-size:9px;color:var(--t3);margin-bottom:2px;">CANCHA</div>
+          <div style="font-size:12px;color:var(--t1);">Cancha 1</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);margin-bottom:2px;">DÍA Y HORA</div>
+          <div style="font-size:12px;color:var(--t1);">Mar 20 mayo · 19:30</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);margin-bottom:2px;">JUGADOR</div>
+          <div style="font-size:12px;color:var(--t1);">Lucas Fernández</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);margin-bottom:2px;">ABONADO</div>
+          <div style="font-size:12px;color:var(--green);">$2.750</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado 1: dentro del plazo libre -->
+    <div style="margin-bottom:28px;">
+      <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Estado A — Dentro del plazo libre</div>
+      <div class="note-box" style="margin-bottom:14px;">
+        ✓ Estás dentro del plazo de cancelación. Podés cancelar sin cargo. El reembolso de <strong style="color:var(--white);">$2.750</strong> se acredita en 3–5 días hábiles.
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-danger" style="flex:1;">Sí, cancelar este turno</button>
+        <button class="btn btn-secondary">Mantener reserva</button>
+      </div>
+    </div>
+
+    <!-- Estado 2: fuera del plazo con penalización -->
+    <div style="margin-bottom:28px;">
+      <div style="font-size:10px;color:var(--amber);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Estado B — Fuera del plazo (penalización)</div>
+      <div style="background:rgba(251,191,36,0.05);border:0.5px solid rgba(251,191,36,0.2);border-radius:8px;padding:12px 14px;font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:14px;">
+        ⚠️ Cancelación con penalización del 50%. Se te reintegra <strong style="color:var(--white);">$1.375</strong>. El resto ($1.375) queda en el club.
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-danger" style="flex:1;">Igual, cancelar</button>
+        <button class="btn btn-secondary">Mantener reserva</button>
+      </div>
+    </div>
+
+    <!-- Estado 3: post cancelación -->
+    <div>
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Estado C — Post-cancelación</div>
+      <div style="text-align:center;padding:32px;background:var(--surface2);border-radius:10px;border:0.5px solid var(--border2);">
+        <div style="font-size:24px;margin-bottom:10px;">✓</div>
+        <div style="font-family:var(--display);font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px;">Turno cancelado</div>
+        <div style="font-size:11px;color:var(--t3);">El reembolso se procesa automáticamente.<br>Esta página ya no tiene más acciones disponibles.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SURFACE DIVIDER: ADMIN ═══ -->
+<div class="surface-divider">
+  <div>
+    <div class="surface-divider-title">B — Admin</div>
+    <div style="font-size:11px;color:var(--t3);margin-top:2px;">Lo que ve el dueño · Panel de gestión</div>
+  </div>
+  <div class="surface-divider-desc">12 pantallas</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-01 · Login
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-01">
+  <div class="screen-label">
+    <span class="screen-label-code">B-01</span>
+    <span class="screen-label-name">Login del administrador</span>
+    <span class="screen-label-surface">Admin</span>
+  </div>
+  <div class="screen-body" style="max-width:360px;">
+    <div style="text-align:center;margin-bottom:36px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;">
+        <svg width="24" height="29" viewBox="0 0 80 96" fill="none">
+          <rect x="20" y="0" width="60" height="48" fill="white"/>
+          <polygon points="20,48 80,48 20,96" fill="#4ade80"/>
+        </svg>
+        <span style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--white);">padx<span style="color:var(--green);">.</span></span>
+      </div>
+      <div style="font-size:12px;color:var(--t3);">Panel de administración</div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label>Email</label>
+        <input class="input" type="email" placeholder="dueño@complejo.com" value="carlos@complejocental.com">
+      </div>
+      <div class="field" style="margin-bottom:20px;">
+        <label>Contraseña</label>
+        <input class="input" type="password" placeholder="••••••••" value="••••••••">
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:12px;">Entrar</button>
+      <div style="text-align:center;">
+        <a class="lnk" href="#B-02">Olvidé mi contraseña</a>
+      </div>
+    </div>
+
+    <!-- Estado error -->
+    <div style="margin-top:20px;">
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Estado — Error de credenciales</div>
+      <div style="background:rgba(248,113,113,0.08);border:0.5px solid rgba(248,113,113,0.2);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--red);">
+        Las credenciales no son correctas.
+      </div>
+    </div>
+
+    <p class="annotation" style="margin-top:16px;">Sin registro público · Solo acceso por invitación</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-02 · Recuperar contraseña
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-02">
+  <div class="screen-label">
+    <span class="screen-label-code">B-02</span>
+    <span class="screen-label-name">Recuperación de contraseña</span>
+    <span class="screen-label-surface">Admin</span>
+  </div>
+  <div class="screen-body" style="max-width:360px;">
+    <div style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px;">Recuperar acceso</div>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:28px;">Te enviamos un link a tu email.</div>
+
+    <!-- Paso 1 -->
+    <div style="margin-bottom:32px;">
+      <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Paso 1 — Ingresá tu email</div>
+      <div class="card">
+        <div class="field" style="margin-bottom:16px;">
+          <label>Email de tu cuenta</label>
+          <input class="input" type="email" placeholder="dueño@complejo.com">
+        </div>
+        <button class="btn btn-primary" style="width:100%;">Enviar instrucciones</button>
+      </div>
+      <div style="margin-top:12px;background:rgba(74,222,128,0.05);border:0.5px solid rgba(74,222,128,0.15);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--t2);">
+        ✓ Si ese email está registrado, te enviamos un link para restablecer tu contraseña.
+      </div>
+    </div>
+
+    <!-- Paso 2 -->
+    <div>
+      <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">Paso 2 — Nueva contraseña (desde el link del email)</div>
+      <div class="card">
+        <div class="field">
+          <label>Nueva contraseña</label>
+          <input class="input" type="password" placeholder="Mínimo 8 caracteres">
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label>Repetir contraseña</label>
+          <input class="input" type="password" placeholder="Igual que la anterior">
+        </div>
+        <button class="btn btn-primary" style="width:100%;">Guardar nueva contraseña</button>
+      </div>
+
+      <!-- Token expirado -->
+      <div style="margin-top:12px;background:rgba(248,113,113,0.07);border:0.5px solid rgba(248,113,113,0.2);border-radius:8px;padding:10px 12px;font-size:11px;color:var(--red);">
+        Este link ya no es válido. <a class="lnk" href="#">Solicitá uno nuevo.</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-03 · Dashboard / Hoy
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-03">
+  <div class="screen-label">
+    <span class="screen-label-code">B-03</span>
+    <span class="screen-label-name">Dashboard — Hoy</span>
+    <span class="screen-label-surface">Admin · Panel principal</span>
+  </div>
+  <div class="admin-chrome">
+    <!-- Topbar -->
+    <div class="admin-topbar">
+      <span class="admin-topbar-logo">padx<span>.</span></span>
+      <span class="admin-topbar-club">Complejo Central</span>
+      <div class="admin-topbar-avatar">CR</div>
+    </div>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-nav-item active"><span class="admin-nav-icon">◉</span> Hoy</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">▦</span> Agenda</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">≡</span> Reservas</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">⚙</span> Configuración</div>
+      </div>
+      <!-- Content -->
+      <div class="admin-content">
+        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;">
+          <h1 style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--white);">Hoy</h1>
+          <span style="font-size:12px;color:var(--t3);">Martes 20 de mayo, 2026</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid-3" style="margin-bottom:24px;">
+          <div class="stat-card">
+            <div class="stat-num">8</div>
+            <div class="stat-label">Turnos confirmados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" style="color:var(--green);">$38.500</div>
+            <div class="stat-label">Ingresos del día</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3/3</div>
+            <div class="stat-label">Canchas ocupadas ahora</div>
+          </div>
+        </div>
+
+        <!-- Turnos del día -->
+        <div style="font-size:11px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">Turnos del día</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Cancha</th>
+                <th>Jugador</th>
+                <th>Pago</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="opacity:0.45;">
+                <td>08:00</td>
+                <td>Cancha 1</td>
+                <td style="color:var(--t1);">Rodrigo M.</td>
+                <td><span class="badge badge-green">Pagado</span></td>
+                <td><span class="badge badge-gray">Completado</span></td>
+                <td><a class="lnk" href="#">Ver</a></td>
+              </tr>
+              <tr style="opacity:0.45;">
+                <td>09:30</td>
+                <td>Cancha 2</td>
+                <td style="color:var(--t1);">Ana G.</td>
+                <td><span class="badge badge-green">Pagado</span></td>
+                <td><span class="badge badge-gray">Completado</span></td>
+                <td><a class="lnk" href="#">Ver</a></td>
+              </tr>
+              <!-- Turno activo -->
+              <tr style="border-left:2px solid var(--green);">
+                <td style="color:var(--green);">19:30 ●</td>
+                <td>Cancha 1</td>
+                <td style="color:var(--t1);">Lucas F.</td>
+                <td><span class="badge badge-green">Pagado</span></td>
+                <td><span class="badge badge-green">En curso</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+              <tr>
+                <td>21:00</td>
+                <td>Cancha 2</td>
+                <td style="color:var(--t1);">Sofía R.</td>
+                <td><span class="badge badge-amber">Pendiente</span></td>
+                <td><span class="badge badge-gray">Próximo</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+              <tr>
+                <td>21:00</td>
+                <td>Cancha 3</td>
+                <td style="color:var(--t1);">Pablo C.</td>
+                <td><span class="badge badge-green">Pagado</span></td>
+                <td><span class="badge badge-gray">Próximo</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-04 · Agenda del admin
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-04">
+  <div class="screen-label">
+    <span class="screen-label-code">B-04</span>
+    <span class="screen-label-name">Agenda del administrador</span>
+    <span class="screen-label-surface">Admin · Gestión</span>
+  </div>
+  <div class="admin-chrome">
+    <div class="admin-topbar">
+      <span class="admin-topbar-logo">padx<span>.</span></span>
+      <span class="admin-topbar-club">Complejo Central</span>
+      <div class="admin-topbar-avatar">CR</div>
+    </div>
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div class="admin-nav-item"><span class="admin-nav-icon">◉</span> Hoy</div>
+        <div class="admin-nav-item active"><span class="admin-nav-icon">▦</span> Agenda</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">≡</span> Reservas</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">⚙</span> Configuración</div>
+      </div>
+      <div class="admin-content">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <h1 style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--white);">Agenda</h1>
+          <div class="cancha-tabs" style="margin:0;">
+            <div class="cancha-tab active">Cancha 1</div>
+            <div class="cancha-tab">Cancha 2</div>
+            <div class="cancha-tab">Cancha Techada</div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto;">+ Reserva</button>
+        </div>
+
+        <div class="week-nav">
+          <div class="week-nav-btn">‹</div>
+          <span class="week-label">19 – 25 mayo 2026</span>
+          <div class="week-nav-btn">›</div>
+          <span class="week-today-btn">Hoy</span>
+        </div>
+
+        <!-- Grilla admin -->
+        <div class="slot-grid-header">
+          <div></div>
+          <div class="slot-day-label today">LUN 19</div>
+          <div class="slot-day-label">MAR 20</div>
+          <div class="slot-day-label">MIÉ 21</div>
+          <div class="slot-day-label">JUE 22</div>
+          <div class="slot-day-label">VIE 23</div>
+          <div class="slot-day-label">SÁB 24</div>
+          <div class="slot-day-label">DOM 25</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <div class="slot-row">
+            <div class="slot-time">08:00</div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$4.500</span>
+            </div>
+            <div class="slot slot-occupied" style="font-size:9px;flex-direction:column;height:42px;cursor:pointer;" onclick="void(0)">
+              <span>Rodrigo M.</span><span style="font-size:8px;color:var(--green);">✓ Pagado</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$4.500</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$4.500</span>
+            </div>
+            <div class="slot slot-occupied" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Ana G.</span><span style="font-size:8px;color:var(--green);">✓ Pagado</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$6.000</span>
+            </div>
+            <div class="slot slot-fixed" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Jorge P.</span><span style="font-size:8px;">Fijo</span>
+            </div>
+          </div>
+          <div class="slot-row">
+            <div class="slot-time">19:30</div>
+            <div class="slot slot-occupied" style="font-size:9px;flex-direction:column;height:42px;cursor:pointer;">
+              <span>Lucas F.</span><span style="font-size:8px;color:var(--green);">✓ Pagado</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$5.500</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$5.500</span>
+            </div>
+            <div class="slot slot-occupied" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Sofía R.</span><span style="font-size:8px;color:var(--amber);">⚠ Pendiente</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$5.500</span>
+            </div>
+            <div class="slot slot-occupied" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Grupo X</span><span style="font-size:8px;color:var(--green);">✓ Pagado</span>
+            </div>
+            <div class="slot slot-available" style="font-size:9px;flex-direction:column;height:42px;">
+              <span>Libre</span><span style="color:var(--t3);">$8.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3);">
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(74,222,128,0.2);"></div> Libre
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3);">
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--surface3);"></div> Reservado
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t3);">
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(251,191,36,0.15);"></div> Turno fijo
+          </div>
+          <span class="annotation">Click sobre cualquier slot para ver detalle o crear reserva</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-05 · Lista de reservas
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-05">
+  <div class="screen-label">
+    <span class="screen-label-code">B-05</span>
+    <span class="screen-label-name">Lista de reservas</span>
+    <span class="screen-label-surface">Admin · Historial</span>
+  </div>
+  <div class="admin-chrome">
+    <div class="admin-topbar">
+      <span class="admin-topbar-logo">padx<span>.</span></span>
+      <span class="admin-topbar-club">Complejo Central</span>
+      <div class="admin-topbar-avatar">CR</div>
+    </div>
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div class="admin-nav-item"><span class="admin-nav-icon">◉</span> Hoy</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">▦</span> Agenda</div>
+        <div class="admin-nav-item active"><span class="admin-nav-icon">≡</span> Reservas</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">⚙</span> Configuración</div>
+      </div>
+      <div class="admin-content">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <h1 style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--white);">Reservas</h1>
+        </div>
+
+        <!-- Filtros -->
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <select class="input" style="width:auto;padding:7px 10px;font-size:11px;">
+            <option>Esta semana</option>
+            <option>Hoy</option>
+            <option>Este mes</option>
+            <option>Personalizado</option>
+          </select>
+          <select class="input" style="width:auto;padding:7px 10px;font-size:11px;">
+            <option>Todas las canchas</option>
+            <option>Cancha 1</option>
+            <option>Cancha 2</option>
+          </select>
+          <select class="input" style="width:auto;padding:7px 10px;font-size:11px;">
+            <option>Todos los estados</option>
+            <option>Confirmada</option>
+            <option>Cancelada</option>
+            <option>Completada</option>
+          </select>
+          <input class="input" type="text" placeholder="Buscar jugador..." style="width:180px;">
+        </div>
+
+        <!-- Tabla -->
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Cancha</th>
+                <th>Jugador</th>
+                <th>Teléfono</th>
+                <th>Pago</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="opacity:0.5;">
+                <td>15/05 · 08:00</td><td>C1</td><td style="color:var(--t1);">Rodrigo M.</td>
+                <td><a class="lnk" href="#">+223 411 2233</a></td>
+                <td><span class="badge badge-green">$5.500</span></td>
+                <td><span class="badge badge-gray">Completada</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+              <tr style="opacity:0.5;">
+                <td>16/05 · 19:30</td><td>C2</td><td style="color:var(--t1);">Ana García</td>
+                <td><a class="lnk" href="#">+223 500 1122</a></td>
+                <td><span class="badge badge-gray">Sin cobro</span></td>
+                <td><span class="badge badge-red">Cancelada</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+              <tr>
+                <td>20/05 · 19:30</td><td>C1</td><td style="color:var(--t1);">Lucas F.</td>
+                <td><a class="lnk" href="#">+223 456 7890</a></td>
+                <td><span class="badge badge-green">$2.750</span></td>
+                <td><span class="badge badge-green">Confirmada</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+              <tr>
+                <td>20/05 · 21:00</td><td>C2</td><td style="color:var(--t1);">Sofía R.</td>
+                <td><a class="lnk" href="#">+223 388 9900</a></td>
+                <td><span class="badge badge-amber">Pendiente</span></td>
+                <td><span class="badge badge-gray">Confirmada</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+              <tr>
+                <td>22/05 · 18:00</td><td>C3</td><td style="color:var(--t1);">Pablo C.</td>
+                <td><a class="lnk" href="#">+223 700 4455</a></td>
+                <td><span class="badge badge-green">$6.000</span></td>
+                <td><span class="badge badge-gray">Futura</span></td>
+                <td><a class="lnk" href="#B-07">Ver</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginación -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+          <span style="font-size:11px;color:var(--t3);">Mostrando 5 de 47 reservas</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-secondary btn-sm">‹</button>
+            <button class="btn btn-primary btn-sm">1</button>
+            <button class="btn btn-secondary btn-sm">2</button>
+            <button class="btn btn-secondary btn-sm">3</button>
+            <button class="btn btn-secondary btn-sm">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-06 · Nueva reserva manual
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-06">
+  <div class="screen-label">
+    <span class="screen-label-code">B-06</span>
+    <span class="screen-label-name">Nueva reserva manual</span>
+    <span style="font-size:10px;color:var(--t3);">Modal desde la agenda o botón +</span>
+    <span class="screen-label-surface">Admin · Modal</span>
+  </div>
+  <div class="screen-body" style="max-width:500px;">
+    <div class="modal-overlay">
+      <div class="modal-title">Nueva reserva</div>
+      <div class="modal-subtitle">Creada manualmente por el administrador</div>
+
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="field">
+          <label>Cancha</label>
+          <select class="input">
+            <option>Cancha 1</option>
+            <option>Cancha 2</option>
+            <option>Cancha Techada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fecha</label>
+          <input class="input" type="date" value="2026-05-22">
+        </div>
+        <div class="field">
+          <label>Horario inicio</label>
+          <select class="input">
+            <option>19:30 hs</option>
+            <option>21:00 hs</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Precio</label>
+          <input class="input" type="text" value="$5.500" placeholder="Precio del turno">
+        </div>
+      </div>
+
+      <div style="height:0.5px;background:var(--border);margin:16px 0;"></div>
+
+      <div class="field">
+        <label>Nombre del jugador *</label>
+        <input class="input" type="text" placeholder="Nombre completo">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>WhatsApp *</label>
+          <input class="input" type="tel" placeholder="+54 9 223 ...">
+        </div>
+        <div class="field">
+          <label>Email <span style="color:var(--t3);">(opc.)</span></label>
+          <input class="input" type="email" placeholder="">
+        </div>
+      </div>
+
+      <div class="toggle-row" style="margin-bottom:16px;">
+        <div class="toggle-info">
+          <p>Cobro anticipado por MercadoPago</p>
+          <span>Genera link de pago para enviar al jugador</span>
+        </div>
+        <div class="toggle"></div>
+      </div>
+
+      <div class="note-box" style="margin-bottom:16px;">
+        💡 Al activar cobro anticipado, se genera un link de MercadoPago para enviarle al jugador.
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" style="flex:1;">Guardar reserva</button>
+        <button class="btn btn-secondary">Cancelar</button>
+      </div>
+
+      <!-- Error de validación -->
+      <div style="margin-top:12px;">
+        <div style="background:rgba(248,113,113,0.08);border:0.5px solid rgba(248,113,113,0.2);border-radius:6px;padding:8px 12px;font-size:11px;color:var(--red);">
+          ⚠ Ese horario ya fue reservado. Actualizá la agenda.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-07 · Detalle de reserva
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-07">
+  <div class="screen-label">
+    <span class="screen-label-code">B-07</span>
+    <span class="screen-label-name">Detalle de reserva</span>
+    <span style="font-size:10px;color:var(--t3);">Modal o pantalla · acceso desde agenda y lista</span>
+    <span class="screen-label-surface">Admin · Modal</span>
+  </div>
+  <div class="screen-body" style="max-width:500px;">
+    <div class="modal-overlay">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div class="modal-title">Lucas Fernández</div>
+          <div class="modal-subtitle">Reserva #2847 · Cancha 1 · Mar 20/05 · 19:30 hs</div>
+        </div>
+        <span class="badge badge-green" style="margin-top:4px;">Confirmada</span>
+      </div>
+
+      <!-- Datos del turno -->
+      <div class="card-sm" style="margin-bottom:16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">CANCHA</div><div style="font-size:12px;">Cancha 1</div></div>
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">DURACIÓN</div><div style="font-size:12px;">90 min</div></div>
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">PRECIO TOTAL</div><div style="font-size:12px;color:var(--green);font-weight:700;">$5.500</div></div>
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">SEÑA COBRADA</div><div style="font-size:12px;">$2.750 ✓</div></div>
+        </div>
+      </div>
+
+      <!-- Datos del jugador -->
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Jugador</div>
+      <div class="card-sm" style="margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:9px;color:var(--t3);margin-bottom:2px;">NOMBRE</div>
+          <div style="font-size:12px;">Lucas Fernández</div>
+        </div>
+        <div>
+          <div style="font-size:9px;color:var(--t3);margin-bottom:2px;">WHATSAPP</div>
+          <a class="lnk" href="#" style="font-size:12px;">+223 456 7890 →</a>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Historial</div>
+      <div class="timeline" style="margin-bottom:16px;">
+        <div class="tl-item">
+          <div class="tl-label">Reservada</div>
+          <div class="tl-text">19 may · 14:32 hs — vía página pública</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Pago confirmado</div>
+          <div class="tl-text">19 may · 14:33 hs — MercadoPago · $2.750</div>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm">💬 WhatsApp</button>
+        <button class="btn btn-ghost btn-sm">✓ Marcar pagada</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:auto;">Cancelar reserva</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-08 · Detalle de turno fijo
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-08">
+  <div class="screen-label">
+    <span class="screen-label-code">B-08</span>
+    <span class="screen-label-name">Detalle de turno fijo</span>
+    <span class="screen-label-surface">Admin · Modal</span>
+  </div>
+  <div class="screen-body" style="max-width:420px;">
+    <div class="modal-overlay">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div class="modal-title">Jorge Pérez</div>
+          <div class="modal-subtitle">Turno fijo recurrente</div>
+        </div>
+        <span class="badge badge-amber">Fijo</span>
+      </div>
+
+      <div class="card-sm" style="margin-bottom:16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">CANCHA</div><div style="font-size:12px;">Cancha Techada</div></div>
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">DÍA Y HORA</div><div style="font-size:12px;">Lunes · 18:00 hs</div></div>
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">DESDE</div><div style="font-size:12px;">01/03/2026</div></div>
+          <div><div style="font-size:9px;color:var(--t3);margin-bottom:2px;">TELÉFONO</div><a class="lnk" href="#" style="font-size:12px;">+223 311 0099</a></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nota interna</label>
+        <textarea class="input" rows="2" style="resize:vertical;">Paga los primeros de cada mes en efectivo. Jugador habitual desde 2024.</textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn btn-primary btn-sm">Guardar nota</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:auto;">Eliminar turno fijo</button>
+      </div>
+
+      <!-- Confirmación de eliminación (estado inline) -->
+      <div style="margin-top:16px;background:rgba(248,113,113,0.06);border:0.5px solid rgba(248,113,113,0.2);border-radius:8px;padding:14px;">
+        <div style="font-size:12px;color:var(--t1);margin-bottom:10px;">¿Eliminar el bloqueo de todos los <strong>lunes 18hs</strong> para <strong>Jorge Pérez</strong>?</div>
+        <div style="font-size:11px;color:var(--t3);margin-bottom:12px;">Esto libera el slot en la agenda pública de forma permanente.</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-danger btn-sm">Sí, eliminar</button>
+          <button class="btn btn-secondary btn-sm">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-09 · Confirmación de cancelación
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-09">
+  <div class="screen-label">
+    <span class="screen-label-code">B-09</span>
+    <span class="screen-label-name">Confirmación de cancelación</span>
+    <span style="font-size:10px;color:var(--t3);">Modal antes de cancelar cualquier reserva</span>
+    <span class="screen-label-surface">Admin · Modal</span>
+  </div>
+  <div class="screen-body" style="max-width:440px;">
+    <div class="modal-overlay">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:rgba(248,113,113,0.1);border:0.5px solid rgba(248,113,113,0.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">⚠</div>
+        <div>
+          <div class="modal-title">Cancelar reserva</div>
+          <div class="modal-subtitle">Esta acción no se puede deshacer</div>
+        </div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="card-sm" style="margin-bottom:16px;">
+        <div style="font-size:12px;color:var(--t1);">Lucas Fernández · Cancha 1 · Mar 20/05 · 19:30 hs</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:4px;">Seña cobrada: $2.750 via MercadoPago</div>
+      </div>
+
+      <!-- Reembolso -->
+      <div style="font-size:11px;color:var(--t3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">¿Qué hacemos con el pago?</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:0.5px solid var(--border2);border-radius:6px;background:var(--surface3);">
+          <input type="radio" name="refund" checked style="margin-top:2px;accent-color:var(--green);">
+          <div><div style="font-size:12px;color:var(--t1);">Reembolso completo</div><div style="font-size:10px;color:var(--t3);">Se devuelven $2.750 al jugador</div></div>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:0.5px solid var(--border2);border-radius:6px;">
+          <input type="radio" name="refund" style="margin-top:2px;accent-color:var(--green);">
+          <div><div style="font-size:12px;color:var(--t1);">Reembolso parcial</div><div style="font-size:10px;color:var(--t3);">Especificá el porcentaje a devolver</div></div>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px;border:0.5px solid var(--border2);border-radius:6px;">
+          <input type="radio" name="refund" style="margin-top:2px;accent-color:var(--green);">
+          <div><div style="font-size:12px;color:var(--t1);">Sin reembolso</div><div style="font-size:10px;color:var(--t3);">El monto queda en el club</div></div>
+        </label>
+      </div>
+
+      <!-- Notificar -->
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border:0.5px solid var(--border2);border-radius:6px;margin-bottom:16px;">
+        <input type="checkbox" checked style="accent-color:var(--green);">
+        <span style="font-size:12px;color:var(--t2);">Notificar al jugador por WhatsApp</span>
+      </label>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-danger" style="flex:1;">Confirmar cancelación</button>
+        <button class="btn btn-secondary">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-10 · Nueva reserva fija
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-10">
+  <div class="screen-label">
+    <span class="screen-label-code">B-10</span>
+    <span class="screen-label-name">Nueva reserva fija</span>
+    <span style="font-size:10px;color:var(--t3);">Bloqueo recurrente semanal</span>
+    <span class="screen-label-surface">Admin · Modal</span>
+  </div>
+  <div class="screen-body" style="max-width:440px;">
+    <div class="modal-overlay">
+      <div class="modal-title">Nuevo turno fijo</div>
+      <div class="modal-subtitle">Bloquea un slot cada semana hasta que lo elimines</div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Cancha</label>
+          <select class="input">
+            <option>Cancha 1</option>
+            <option>Cancha 2</option>
+            <option>Cancha Techada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Día de la semana</label>
+          <select class="input">
+            <option>Lunes</option>
+            <option>Martes</option>
+            <option>Miércoles</option>
+            <option>Jueves</option>
+            <option>Viernes</option>
+            <option>Sábado</option>
+            <option>Domingo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Horario inicio</label>
+          <select class="input">
+            <option>18:00 hs</option>
+            <option>19:30 hs</option>
+            <option>21:00 hs</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="height:0.5px;background:var(--border);margin:8px 0 16px;"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Nombre del jugador *</label>
+          <input class="input" type="text" placeholder="Nombre">
+        </div>
+        <div class="field">
+          <label>Teléfono <span style="color:var(--t3)">(opc.)</span></label>
+          <input class="input" type="tel" placeholder="+54 9 ...">
+        </div>
+      </div>
+      <div class="field">
+        <label>Nota interna <span style="color:var(--t3)">(opc.)</span></label>
+        <textarea class="input" rows="2" placeholder="Ej: paga en efectivo, contactar por WA..."></textarea>
+      </div>
+
+      <!-- Vista previa -->
+      <div class="note-box" style="margin-bottom:16px;">
+        📅 Este bloqueo va a ocupar todos los <strong style="color:var(--white);">lunes de 18:00 a 19:30 hs</strong> en <strong style="color:var(--white);">Cancha Techada</strong> hasta que lo elimines.
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" style="flex:1;">Crear turno fijo</button>
+        <button class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-11 · Configuración del club
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-11">
+  <div class="screen-label">
+    <span class="screen-label-code">B-11</span>
+    <span class="screen-label-name">Configuración del club</span>
+    <span class="screen-label-surface">Admin · Settings</span>
+  </div>
+  <div class="admin-chrome">
+    <div class="admin-topbar">
+      <span class="admin-topbar-logo">padx<span>.</span></span>
+      <span class="admin-topbar-club">Complejo Central</span>
+      <div class="admin-topbar-avatar">CR</div>
+    </div>
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div class="admin-nav-item"><span class="admin-nav-icon">◉</span> Hoy</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">▦</span> Agenda</div>
+        <div class="admin-nav-item"><span class="admin-nav-icon">≡</span> Reservas</div>
+        <div class="admin-nav-item active"><span class="admin-nav-icon">⚙</span> Configuración</div>
+      </div>
+      <div class="admin-content">
+        <h1 style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--white);margin-bottom:24px;">Configuración</h1>
+
+        <!-- Info del club -->
+        <div class="settings-section">
+          <div class="settings-section-title">Información del club</div>
+          <div class="grid-2">
+            <div class="field"><label>Nombre del club</label><input class="input" value="Complejo Central"></div>
+            <div class="field"><label>Dirección</label><input class="input" value="Av. Colón 2340, Mar del Plata"></div>
+            <div class="field"><label>Teléfono (público, opcional)</label><input class="input" value="+54 223 456 7890"></div>
+            <div class="field"><label>Logo del club</label>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <div class="club-logo-circle" style="width:36px;height:36px;font-size:12px;">CC</div>
+                <button class="btn btn-ghost btn-sm">Subir imagen</button>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:4px;">
+            <label>URL pública del club</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input class="input" value="padx.ar/complejo-central" style="flex:1;">
+              <button class="btn btn-ghost btn-sm">Copiar</button>
+              <a class="lnk" href="#A-01" style="font-size:11px;white-space:nowrap;">Ver página →</a>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;">Guardar cambios</button>
+        </div>
+
+        <!-- Canchas -->
+        <div class="settings-section">
+          <div class="settings-section-title">Canchas</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <div class="card-sm" style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:12px;color:var(--t1);flex:1;">Cancha 1</span>
+              <span class="badge badge-green">Activa</span>
+              <button class="btn btn-ghost btn-sm">Editar</button>
+            </div>
+            <div class="card-sm" style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:12px;color:var(--t1);flex:1;">Cancha 2</span>
+              <span class="badge badge-green">Activa</span>
+              <button class="btn btn-ghost btn-sm">Editar</button>
+            </div>
+            <div class="card-sm" style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:12px;color:var(--t1);flex:1;">Cancha Techada</span>
+              <span class="badge badge-gray">Inactiva</span>
+              <button class="btn btn-ghost btn-sm">Editar</button>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm">+ Agregar cancha</button>
+          <p class="annotation" style="display:block;margin-top:8px;">Plan Pro · máximo 8 canchas</p>
+        </div>
+
+        <!-- Precios por franja -->
+        <div class="settings-section">
+          <div class="settings-section-title">Horarios y precios — Cancha 1</div>
+          <div class="cancha-tabs" style="margin-bottom:12px;">
+            <div class="cancha-tab active">Cancha 1</div>
+            <div class="cancha-tab">Cancha 2</div>
+            <div class="cancha-tab">Cancha Techada</div>
+          </div>
+          <div class="card" style="padding:0;overflow:auto;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Franja</th>
+                  <th>Lun–Vie</th>
+                  <th>Sábado</th>
+                  <th>Domingo</th>
+                  <th>Feriado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="color:var(--t2);">07:00 – 12:00</td><td><input class="input" value="$4.500" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$6.000" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$6.000" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$7.000" style="padding:5px 8px;font-size:11px;"></td></tr>
+                <tr><td style="color:var(--t2);">12:00 – 18:00</td><td><input class="input" value="$5.000" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$6.500" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$6.500" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$7.500" style="padding:5px 8px;font-size:11px;"></td></tr>
+                <tr><td style="color:var(--t2);">18:00 – 23:00</td><td><input class="input" value="$5.500" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$8.000" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$8.000" style="padding:5px 8px;font-size:11px;"></td><td><input class="input" value="$9.000" style="padding:5px 8px;font-size:11px;"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <button class="btn btn-primary btn-sm">Guardar precios</button>
+            <button class="btn btn-ghost btn-sm">Copiar a todas las canchas</button>
+          </div>
+        </div>
+
+        <!-- Cobros -->
+        <div class="settings-section">
+          <div class="settings-section-title">Cobros y pagos</div>
+          <div class="card" style="margin-bottom:12px;">
+            <div class="toggle-row">
+              <div class="toggle-info"><p>Cobro anticipado activo</p><span>Los jugadores pagan al confirmar</span></div>
+              <div class="toggle"></div>
+            </div>
+            <div style="padding:12px 0;border-bottom:0.5px solid var(--border);">
+              <div style="font-size:11px;color:var(--t3);margin-bottom:8px;">Tipo de cobro anticipado</div>
+              <div style="display:flex;gap:10px;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;"><input type="radio" name="cobro" checked style="accent-color:var(--green);">Total del turno</label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;"><input type="radio" name="cobro" style="accent-color:var(--green);">Seña parcial</label>
+              </div>
+              <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;color:var(--t3);">Porcentaje de seña:</span>
+                <input class="input" value="50" style="width:60px;padding:5px 8px;">
+                <span style="font-size:11px;color:var(--t3);">%</span>
+              </div>
+            </div>
+            <div style="padding-top:12px;">
+              <button class="btn btn-ghost btn-sm" style="border-color:rgba(74,222,128,0.4);color:var(--green);">✓ MercadoPago conectado · Complejo Central</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reservas -->
+        <div class="settings-section">
+          <div class="settings-section-title">Reglas de reserva</div>
+          <div class="card">
+            <div class="grid-2">
+              <div class="field">
+                <label>Anticipación máxima</label>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <input class="input" value="4" style="width:60px;">
+                  <span style="font-size:11px;color:var(--t3);">semanas</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>Duración del turno</label>
+                <select class="input">
+                  <option>60 min</option>
+                  <option selected>90 min</option>
+                  <option>120 min</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Cancelación automática si no paga en</label>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input class="input" value="30" style="width:60px;">
+                <span style="font-size:11px;color:var(--t3);">minutos (si cobro anticipado activo)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuenta -->
+        <div class="settings-section">
+          <div class="settings-section-title">Cuenta</div>
+          <div class="card">
+            <div class="field"><label>Email del administrador</label><input class="input" value="carlos@complejocental.com"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:0.5px solid var(--border);">
+              <div><div style="font-size:12px;color:var(--t1);">Plan activo: <strong>Pro</strong></div><div style="font-size:11px;color:var(--t3);">$35 USD/mes · Vence el 15/06/2026</div></div>
+              <span class="badge badge-green">Activo</span>
+            </div>
+            <div style="display:flex;gap:10px;padding-top:12px;border-top:0.5px solid var(--border);">
+              <button class="btn btn-ghost btn-sm">Cambiar contraseña</button>
+              <button class="btn btn-danger btn-sm">Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     B-12 · Onboarding primera sesión
+═══════════════════════════════════════════════ -->
+<div class="screen" id="B-12">
+  <div class="screen-label">
+    <span class="screen-label-code">B-12</span>
+    <span class="screen-label-name">Onboarding — primera sesión</span>
+    <span style="font-size:10px;color:var(--t3);">Solo aparece una vez</span>
+    <span class="screen-label-surface">Admin · Onboarding</span>
+  </div>
+  <div class="screen-body">
+    <div class="onboard-wrap">
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step done">
+          <div class="step-num">✓</div>
+          <span>Tu club</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step active">
+          <div class="step-num">2</div>
+          <span>Tus canchas</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <span>Listo</span>
+        </div>
+      </div>
+
+      <!-- Paso 1 -->
+      <div style="margin-bottom:40px;">
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;">Paso 1 — Tu club</div>
+        <div class="card">
+          <div class="field"><label>Nombre del club</label><input class="input" placeholder="Complejo Central" value="Complejo Central"></div>
+          <div class="field"><label>URL pública resultante</label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input class="input" value="padx.ar/complejo-central" style="flex:1;">
+            </div>
+            <div style="font-size:10px;color:var(--t3);margin-top:4px;">Este es el link que le mandás a tus jugadores.</div>
+          </div>
+          <div class="field" style="margin-bottom:4px;"><label>Dirección (aparece en la página pública)</label><input class="input" placeholder="Av. Colón 2340, Mar del Plata"></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px;">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- Paso 2 -->
+      <div style="margin-bottom:40px;">
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;">Paso 2 — Tus canchas</div>
+        <div class="card">
+          <div class="field"><label>¿Cuántas canchas tenés?</label>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-secondary btn-sm">1</button>
+              <button class="btn btn-primary btn-sm">2</button>
+              <button class="btn btn-secondary btn-sm">3</button>
+              <button class="btn btn-secondary btn-sm">4+</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <div class="field" style="margin:0;"><label>Cancha 1</label><input class="input" placeholder="Ej: Cancha Principal" value="Cancha 1"></div>
+            <div class="field" style="margin:0;"><label>Cancha 2</label><input class="input" placeholder="Ej: Cancha Techada" value="Cancha 2"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- Paso 3 — Listo -->
+      <div>
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;">Paso 3 — Listo 🎉</div>
+        <div class="card" style="text-align:center;padding:32px;">
+          <div style="font-size:32px;margin-bottom:12px;">⚡</div>
+          <div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--white);margin-bottom:6px;">Tu agenda ya está online.</div>
+          <div style="font-size:12px;color:var(--t3);margin-bottom:24px;">Mandale este link a tus jugadores y empezá a recibir reservas.</div>
+          <div style="background:var(--surface3);border:0.5px solid var(--border2);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--green);margin-bottom:12px;font-family:var(--mono);">padx.ar/complejo-central</div>
+          <button class="btn btn-ghost btn-sm" style="margin-bottom:20px;">Copiar link</button>
+          <div style="background:var(--surface3);border:0.5px solid var(--border2);border-radius:6px;padding:12px;font-size:11px;color:var(--t2);text-align:left;margin-bottom:16px;line-height:1.6;">
+            <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Mensaje sugerido para WhatsApp Business</div>
+            "Hola! Para reservar una cancha, entrá acá: padx.ar/complejo-central · Reservas 24hs, sin llamadas."
+          </div>
+          <button class="btn btn-ghost btn-sm" style="margin-bottom:20px;">Copiar mensaje</button>
+          <button class="btn btn-primary" style="width:100%;">Ir al panel →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SURFACE DIVIDER: SISTEMA ═══ -->
+<div class="surface-divider">
+  <div>
+    <div class="surface-divider-title">C — Sistema</div>
+    <div style="font-size:11px;color:var(--t3);margin-top:2px;">Errores · Estados de carga · Email</div>
+  </div>
+  <div class="surface-divider-desc">6 pantallas</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     C-01 · 404
+═══════════════════════════════════════════════ -->
+<div class="screen" id="C-01">
+  <div class="screen-label">
+    <span class="screen-label-code">C-01</span>
+    <span class="screen-label-name">404 — Página no encontrada</span>
+    <span class="screen-label-surface">Sistema</span>
+  </div>
+  <div class="screen-body" style="display:flex;gap:40px;flex-wrap:wrap;">
+    <!-- Variante 1: URL de club inexistente -->
+    <div style="flex:1;min-width:260px;">
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">Variante A — URL de club inexistente</div>
+      <div style="min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:10px;">
+        <div style="font-family:var(--display);font-size:72px;font-weight:800;color:var(--t4);line-height:1;margin-bottom:16px;">404</div>
+        <div style="font-family:var(--display);font-size:16px;font-weight:600;color:var(--white);margin-bottom:8px;">Esta página no existe.</div>
+        <div style="font-size:12px;color:var(--t3);max-width:280px;line-height:1.6;margin-bottom:20px;">¿Buscabas la agenda de un club? Pedile el link a tu cancha.</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="14" height="17" viewBox="0 0 80 96" fill="none"><rect x="20" y="0" width="60" height="48" fill="white"/><polygon points="20,48 80,48 20,96" fill="#4ade80"/></svg>
+          <span style="font-family:var(--display);font-size:13px;font-weight:700;color:var(--white);">padx<span style="color:var(--green);">.</span></span>
+        </div>
+      </div>
+    </div>
+    <!-- Variante 2: ruta admin inválida -->
+    <div style="flex:1;min-width:260px;">
+      <div style="font-size:10px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">Variante B — Ruta admin inválida</div>
+      <div style="min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:10px;">
+        <div style="font-family:var(--display);font-size:72px;font-weight:800;color:var(--t4);line-height:1;margin-bottom:16px;">404</div>
+        <div style="font-family:var(--display);font-size:16px;font-weight:600;color:var(--white);margin-bottom:8px;">Esta página no existe.</div>
+        <div style="font-size:12px;color:var(--t3);max-width:280px;line-height:1.6;margin-bottom:20px;"></div>
+        <a class="btn btn-secondary btn-sm" href="#B-03">← Volver al panel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     C-02 · 500 Error
+═══════════════════════════════════════════════ -->
+<div class="screen" id="C-02">
+  <div class="screen-label">
+    <span class="screen-label-code">C-02</span>
+    <span class="screen-label-name">500 — Error del servidor</span>
+    <span class="screen-label-surface">Sistema</span>
+  </div>
+  <div class="screen-body" style="max-width:420px;">
+    <div style="min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:10px;">
+      <div style="font-size:40px;margin-bottom:16px;">⚡</div>
+      <div style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--white);margin-bottom:8px;">Algo salió mal.</div>
+      <div style="font-size:12px;color:var(--t3);max-width:280px;line-height:1.6;margin-bottom:24px;">Estamos al tanto del problema. Intentá de nuevo en unos minutos.</div>
+      <button class="btn btn-secondary" onclick="window.location.reload()">Intentar de nuevo</button>
+    </div>
+    <p class="annotation" style="display:block;margin-top:12px;text-align:center;">Nunca mostrar stack traces · Sin detalles técnicos al usuario</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     C-03 · Mantenimiento
+═══════════════════════════════════════════════ -->
+<div class="screen" id="C-03">
+  <div class="screen-label">
+    <span class="screen-label-code">C-03</span>
+    <span class="screen-label-name">Mantenimiento programado</span>
+    <span style="font-size:10px;color:var(--t3);">Override global · Supabase edge config</span>
+    <span class="screen-label-surface">Sistema</span>
+  </div>
+  <div class="screen-body" style="max-width:420px;">
+    <div style="min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:10px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+        <svg width="18" height="22" viewBox="0 0 80 96" fill="none"><rect x="20" y="0" width="60" height="48" fill="white"/><polygon points="20,48 80,48 20,96" fill="#4ade80"/></svg>
+        <span style="font-family:var(--display);font-size:16px;font-weight:700;color:var(--white);">padx<span style="color:var(--green);">.</span></span>
+      </div>
+      <div style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--white);margin-bottom:8px;">Estamos haciendo una mejora.</div>
+      <div style="font-size:12px;color:var(--t3);max-width:280px;line-height:1.6;margin-bottom:16px;">Volvemos enseguida. Las reservas existentes están seguras.</div>
+      <div style="background:var(--green-glow);border:0.5px solid rgba(74,222,128,0.2);border-radius:6px;padding:8px 16px;font-size:11px;color:var(--green);">Vuelta estimada: 20:30 hs</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     C-04 · Link expirado
+═══════════════════════════════════════════════ -->
+<div class="screen" id="C-04">
+  <div class="screen-label">
+    <span class="screen-label-code">C-04</span>
+    <span class="screen-label-name">Link expirado o inválido</span>
+    <span style="font-size:10px;color:var(--t3);">Token de cancelación vencido o ya usado</span>
+    <span class="screen-label-surface">Sistema</span>
+  </div>
+  <div class="screen-body" style="max-width:420px;">
+    <div style="min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:10px;">
+      <div style="font-size:36px;margin-bottom:16px;opacity:0.5;">🔗</div>
+      <div style="font-family:var(--display);font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;">Este link ya no es válido.</div>
+      <div style="font-size:12px;color:var(--t3);max-width:280px;line-height:1.6;">Puede haber expirado, o la reserva ya fue cancelada o modificada.</div>
+      <div style="margin-top:20px;font-size:12px;color:var(--t3);max-width:260px;line-height:1.6;">Si necesitás hacer algo con tu reserva, contactá al club directamente.</div>
+    </div>
+    <p class="annotation" style="display:block;margin-top:12px;text-align:center;">No se muestra el nombre del club (el token no lo revela, por seguridad)</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     C-05 · Estados de carga
+═══════════════════════════════════════════════ -->
+<div class="screen" id="C-05">
+  <div class="screen-label">
+    <span class="screen-label-code">C-05</span>
+    <span class="screen-label-name">Estados de carga (transversal)</span>
+    <span class="screen-label-surface">Sistema · UX</span>
+  </div>
+  <div class="screen-body">
+    <div class="grid-2" style="gap:24px;">
+
+      <!-- Skeleton agenda pública -->
+      <div>
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Skeleton — Agenda pública cargando</div>
+        <div style="background:var(--surface2);border-radius:10px;padding:16px;border:0.5px solid var(--border2);">
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;">
+            <div class="skel" style="width:40px;height:40px;border-radius:8px;"></div>
+            <div>
+              <div class="skel" style="width:120px;height:12px;border-radius:2px;margin-bottom:5px;"></div>
+              <div class="skel" style="width:80px;height:9px;border-radius:2px;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <div class="skel" style="width:70px;height:26px;border-radius:5px;"></div>
+            <div class="skel" style="width:70px;height:26px;border-radius:5px;"></div>
+            <div class="skel" style="width:80px;height:26px;border-radius:5px;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:40px repeat(7,1fr);gap:2px;">
+            <div></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+            <div class="skel" style="height:24px;border-radius:2px;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:40px repeat(7,1fr);gap:2px;margin-top:2px;">
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+            <div class="skel" style="height:32px;border-radius:2px;"></div>
+          </div>
+        </div>
+        <p class="annotation" style="display:block;margin-top:8px;">Nunca spinner centrado · siempre skeleton que imita la estructura</p>
+      </div>
+
+      <!-- Botones en loading -->
+      <div>
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Botones — Estado de carga</div>
+        <div style="background:var(--surface2);border-radius:10px;padding:20px;border:0.5px solid var(--border2);display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <div style="font-size:10px;color:var(--t3);margin-bottom:6px;">Normal</div>
+            <button class="btn btn-primary">Confirmar y pagar →</button>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--t3);margin-bottom:6px;">Procesando (disabled)</div>
+            <button class="btn btn-primary" disabled style="opacity:0.6;cursor:not-allowed;">
+              <span style="display:inline-block;width:12px;height:12px;border:2px solid #0a0a0a;border-top-color:transparent;border-radius:50%;animation:spin 0.7s linear infinite;"></span>
+              Procesando...
+            </button>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--t3);margin-bottom:6px;">Redirigiendo a MP</div>
+            <button class="btn btn-primary" disabled style="opacity:0.6;cursor:not-allowed;">Redirigiendo al pago...</button>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--t3);margin-bottom:6px;">Guardado (éxito)</div>
+            <button class="btn btn-ghost btn-sm" style="border-color:rgba(74,222,128,0.4);color:var(--green);">✓ Cambios guardados</button>
+          </div>
+        </div>
+        <p class="annotation" style="display:block;margin-top:8px;">El resto de la pantalla NO se bloquea durante el loading del botón</p>
+      </div>
+
+      <!-- Empty state dashboard -->
+      <div>
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Empty state — Sin turnos hoy</div>
+        <div class="empty-state" style="background:var(--surface2);border-radius:10px;border:0.5px solid var(--border2);">
+          <div class="empty-icon">📅</div>
+          <div class="empty-title">No hay turnos para hoy.</div>
+          <div class="empty-body" style="margin-bottom:14px;">La agenda está libre.</div>
+          <a class="btn btn-secondary btn-sm" href="#B-04">Ver la agenda →</a>
+        </div>
+      </div>
+
+      <!-- Empty state lista -->
+      <div>
+        <div style="font-size:10px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Empty state — Filtro sin resultados</div>
+        <div class="empty-state" style="background:var(--surface2);border-radius:10px;border:0.5px solid var(--border2);">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">Sin resultados.</div>
+          <div class="empty-body">No hay reservas con esos filtros.<br>Probá con otro rango de fechas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     C-06 · Email de confirmación
+═══════════════════════════════════════════════ -->
+<div class="screen" id="C-06">
+  <div class="screen-label">
+    <span class="screen-label-code">C-06</span>
+    <span class="screen-label-name">Email de confirmación de reserva</span>
+    <span style="font-size:10px;color:var(--t3);">Solo si el jugador ingresó email · Enviado automáticamente</span>
+    <span class="screen-label-surface">Sistema · Email</span>
+  </div>
+  <div class="screen-body" style="max-width:540px;">
+    <!-- Email frame -->
+    <div style="background:#f4f4f0;border-radius:12px;overflow:hidden;border:0.5px solid rgba(0,0,0,0.1);">
+      <!-- Email header bar -->
+      <div style="background:#e8e8e4;padding:12px 20px;font-size:11px;color:#666;border-bottom:1px solid #d0d0ca;">
+        <div><strong>De:</strong> reservas@padx.ar</div>
+        <div><strong>Para:</strong> lucas.fernandez@email.com</div>
+        <div><strong>Asunto:</strong> Reserva confirmada — Complejo Central · Mar 20 mayo · 19:30 hs</div>
+      </div>
+      <!-- Email body -->
+      <div style="background:#ffffff;padding:32px;">
+        <!-- Logo del club -->
+        <div style="text-align:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #eee;">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:#e8f5ee;margin-bottom:10px;">
+            <span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#16a34a;">CC</span>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#0a0a0a;">Complejo Central</div>
+        </div>
+
+        <!-- Check -->
+        <div style="text-align:center;margin-bottom:24px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:#e8f5ee;border:2px solid #4ade80;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;">✓</div>
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#0a0a0a;margin-bottom:4px;">¡Reserva confirmada!</div>
+          <div style="font-size:13px;color:#888;">Hola Lucas, tu turno está reservado.</div>
+        </div>
+
+        <!-- Detalle -->
+        <div style="background:#f8f8f4;border-radius:8px;padding:20px;margin-bottom:20px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div><div style="font-size:10px;color:#999;text-transform:uppercase;margin-bottom:3px;">Cancha</div><div style="font-size:13px;color:#0a0a0a;">Cancha 1</div></div>
+            <div><div style="font-size:10px;color:#999;text-transform:uppercase;margin-bottom:3px;">Día y hora</div><div style="font-size:13px;color:#0a0a0a;">Mar 20 mayo · 19:30 hs</div></div>
+            <div><div style="font-size:10px;color:#999;text-transform:uppercase;margin-bottom:3px;">Duración</div><div style="font-size:13px;color:#0a0a0a;">90 minutos</div></div>
+            <div><div style="font-size:10px;color:#999;text-transform:uppercase;margin-bottom:3px;">Seña abonada</div><div style="font-size:13px;color:#16a34a;font-weight:700;">$2.750</div></div>
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div style="background:#f0faf4;border-radius:8px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+          <div style="font-size:18px;">📍</div>
+          <div>
+            <div style="font-size:12px;color:#0a0a0a;">Av. Colón 2340 · Mar del Plata</div>
+            <div style="font-size:11px;color:#4ade80;margin-top:2px;">Ver en Google Maps →</div>
+          </div>
+        </div>
+
+        <!-- Recordatorio -->
+        <div style="background:#fffbea;border:1px solid #fde68a;border-radius:8px;padding:12px 14px;margin-bottom:20px;font-size:12px;color:#78350f;">
+          📱 Vas a recibir un recordatorio por WhatsApp 2 horas antes de tu turno.
+        </div>
+
+        <!-- CTA cancelar -->
+        <div style="text-align:center;padding-top:16px;border-top:1px solid #eee;">
+          <div style="font-size:12px;color:#999;margin-bottom:8px;">¿Necesitás cancelar?</div>
+          <div style="display:inline-block;background:#0a0a0a;color:#ffffff;font-size:12px;padding:10px 20px;border-radius:6px;font-family:'Space Mono',monospace;">Cancelar reserva</div>
+          <div style="font-size:10px;color:#bbb;margin-top:8px;">Este link expira 2 horas antes del turno.</div>
+        </div>
+
+        <!-- Footer del email -->
+        <div style="text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid #eee;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
+            <svg width="12" height="14" viewBox="0 0 80 96" fill="none"><rect x="20" y="0" width="60" height="48" fill="#0a0a0a"/><polygon points="20,48 80,48 20,96" fill="#16a34a"/></svg>
+            <span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#0a0a0a;">padx.</span>
+          </div>
+          <div style="font-size:10px;color:#bbb;">Powered by padx. — Sistema de reservas para canchas de pádel</div>
+        </div>
+      </div>
+    </div>
+    <p class="annotation" style="display:block;margin-top:12px;">Solo se envía si el jugador ingresó email en A-02 · HTML email compatible con Gmail, Outlook, Apple Mail</p>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- Scroll to top -->
+<div id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// ── Spinner CSS ────────────────────────────────
+const style = document.createElement('style');
+style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(style);
+
+// ── Active index link on scroll ────────────────
+const screens = document.querySelectorAll('.screen[id]');
+const links = document.querySelectorAll('.index-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.index-link[href="#${entry.target.id}"]`);
+      if (active) {
+        active.classList.add('active');
+        active.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  });
+}, { rootMargin: '-10% 0px -85% 0px', threshold: 0 });
+
+screens.forEach(s => observer.observe(s));
+
+// ── Smooth scroll for index links ─────────────
+document.querySelectorAll('.index-link[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ── Toggle click ───────────────────────────────
+document.querySelectorAll('.toggle').forEach(t => {
+  t.addEventListener('click', () => t.classList.toggle('off'));
+});
+
+// ── Show/hide top btn ─────────────────────────
+const topBtn = document.getElementById('top-btn');
+window.addEventListener('scroll', () => {
+  topBtn.style.opacity = window.scrollY > 400 ? '1' : '0';
+  topBtn.style.pointerEvents = window.scrollY > 400 ? 'auto' : 'none';
+});
+topBtn.style.opacity = '0';
+topBtn.style.transition = 'opacity 0.2s';
+</script>
+</body>
+</html>

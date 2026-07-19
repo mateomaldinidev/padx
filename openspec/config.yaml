@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Tech stack: Python 3.9+, FastAPI, Uvicorn (ASGI), PostgreSQL, SQLAlchemy + Alembic, Auth0 (JWT), pydantic-settings, httpx, uv, ruff, pyright, pytest, Docker
+  Architecture: Hexagonal / layered (API → services → repositories → models)
+  Testing: pytest (not yet installed — greenfield)
+  Style: ruff (lint + format), pyright (type checking)
+  Deploy: Railway (app + Postgres), Docker containers
+  Frontend: Angular (future phase — not part of current backend scope)
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Document Auth0 integration impact
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+    - Prefer async patterns (httpx, SQLAlchemy async sessions)
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing code patterns
+    tdd: false
+    test_command: "uv run pytest"
+  verify:
+    test_command: "uv run pytest"
+    build_command: "uv run python -m py_compile"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

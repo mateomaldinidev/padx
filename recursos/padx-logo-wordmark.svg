@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 72" width="230" height="72">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- "padx" en blanco -->
+  <text
+    x="0"
+    y="58"
+    font-family="Syne, system-ui, sans-serif"
+    font-weight="800"
+    font-size="64"
+    letter-spacing="-2"
+    fill="#ffffff"
+  >padx</text>
+
+  <!-- "." en verde -->
+  <text
+    x="191"
+    y="58"
+    font-family="Syne, system-ui, sans-serif"
+    font-weight="800"
+    font-size="64"
+    fill="#4ade80"
+  >.</text>
+</svg>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pado — Mapa de Funcionalidades 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a3a2a;
+    --green-mid: #2d5c3f;
+    --green-light: #4a8c5c;
+    --green-pale: #e8f2eb;
+    --amber: #c17a2a;
+    --amber-pale: #fdf3e3;
+    --blue: #1e3a5f;
+    --blue-pale: #e8eef6;
+    --red: #8b2020;
+    --red-pale: #faeaea;
+    --ink: #1a1a18;
+    --ink-mid: #4a4a44;
+    --ink-light: #8a8a80;
+    --paper: #f7f5f0;
+    --white: #ffffff;
+    --border: #d8d4c8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .header-left h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+
+  .header-left h1 span {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .header-left .subtitle {
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-top: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+    text-transform: uppercase;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-mvp { background: var(--green-light); }
+  .dot-f2 { background: var(--amber); }
+  .dot-f3 { background: var(--blue); }
+  .dot-no { background: var(--red); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .tag-mvp { background: var(--green); color: var(--white); }
+  .tag-f2  { background: var(--amber); color: var(--white); }
+  .tag-f3  { background: var(--blue); color: var(--white); }
+  .tag-no  { background: var(--red); color: var(--white); }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-mid);
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--white);
+    padding: 20px 22px;
+    position: relative;
+  }
+
+  .card-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  .card-note {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--ink-mid);
+    background: var(--paper);
+    padding: 6px 8px;
+    border-left: 2px solid var(--border);
+    line-height: 1.5;
+  }
+
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+  }
+
+  .accent-mvp { background: var(--green-light); }
+  .accent-f2  { background: var(--amber); }
+  .accent-f3  { background: var(--blue); }
+  .accent-no  { background: var(--red); }
+
+  /* PRINCIPLE BOX */
+  .principle {
+    border: 1.5px solid var(--ink);
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .principle-num {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--green-light);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .principle-text {
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  .principle-text strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body { background: white; padding: 24px; }
+    .card { break-inside: avoid; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="header-left">
+      <h1>Paddo <span>features</span></h1>
+      <p class="subtitle">Mapa de funcionalidades — Plan 2026</p>
+    </div>
+    <div class="header-right">
+      Mateo · Mar del Plata<br>
+      Mayo 2026<br>
+      Confidencial
+    </div>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot dot-mvp"></div> MVP — construir ahora</div>
+    <div class="legend-item"><div class="legend-dot dot-f2"></div> Fase 2 — si lo piden</div>
+    <div class="legend-item"><div class="legend-dot dot-f3"></div> Fase 3 — con tracción</div>
+    <div class="legend-item"><div class="legend-dot dot-no"></div> Nunca</div>
+  </div>
+
+  <div class="principle">
+    <div class="principle-num">B2B</div>
+    <div class="principle-text">
+      <strong>El cliente siempre es el dueño de la cancha, nunca el jugador.</strong><br>
+      Cada decisión de producto — qué construir, cómo funciona, qué se puede configurar — se evalúa desde la perspectiva del dueño. El jugador es el usuario final del sistema, pero quien paga, reclama y renueva es el dueño. El sistema nunca le cambia las reglas de negocio al cliente: si no cobra seña, no se le obliga. Si tiene turnos fijos, el sistema los respeta.
+    </div>
+  </div>
+
+  <!-- MVP -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-tag tag-mvp">MVP</span>
+      <span class="section-title">Construir antes de vender el primer cliente</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Agenda visual online</p>
+        <p class="card-desc">Grilla semanal por cancha. El jugador la ve desde el link del club sin instalar nada. El dueño deja de ser operador 24/7.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">URL pública por club</p>
+        <p class="card-desc">Al registrarse, el sistema genera automáticamente <em>pado.ar/nombre-club</em>. El dueño no configura nada técnico. Dominio propio es opción avanzada opcional.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Cobro anticipado (MercadoPago)</p>
+        <p class="card-desc">Integración nativa con MercadoPago. Activado por defecto. El dueño puede elegir: cobro completo, seña parcial (% configurable) o sin cobro anticipado.</p>
+        <div class="card-note">Viene encendido, se apaga con un toggle. El sistema no le cambia el negocio a nadie.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Precios por franja horaria</p>
+        <p class="card-desc">Tarifa diferente según día y hora. Si el negocio ya funciona así (mañana más barato, finde más caro), el sistema lo respeta desde el día uno.</p>
+        <div class="card-note">No es opcional: imponer precio único sería cambiarle las reglas al cliente.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Turnos fijos</p>
+        <p class="card-desc">El dueño reserva un slot recurrente para un jugador habitual (ej: todos los lunes 18hs). Queda bloqueado indefinidamente en la agenda pública hasta que el dueño lo elimine.</p>
+        <div class="card-note">El acuerdo y el pago se coordinan como siempre — en persona o por WhatsApp. El sistema solo bloquea el horario.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Panel del administrador</p>
+        <p class="card-desc">Vista de reservas del día, ingresos, cancelaciones. Simple. Sin módulos que el dueño no va a usar nunca.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Auth del administrador</p>
+        <p class="card-desc">Login seguro para el dueño del club. Supabase Auth. No es diferenciador pero sin esto no hay producto.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-mvp"></div>
+        <p class="card-name">Mensaje automático de WhatsApp Business</p>
+        <p class="card-desc">El dueño configura en su WhatsApp Business gratuito un mensaje de bienvenida con el link de la agenda. Cuando alguien escribe, recibe el link solo.</p>
+        <div class="card-note">Costo: $0. Resuelve el teléfono que no para sin mensajería paga ni API.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-tag tag-f2">Fase 2</span>
+      <span class="section-title">Solo si los clientes lo piden explícitamente</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-accent accent-f2"></div>
+        <p class="card-name">Reportes y métricas</p>
+        <p class="card-desc">Ocupación por franja, ingresos del mes, horas muertas. Útil, pero no es el dolor que convierte al primer cliente.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f2"></div>
+        <p class="card-name">Reglas de cancelación configurables</p>
+        <p class="card-desc">Ventana mínima de cancelación, porcentaje de penalización y política de reembolso personalizables por club.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f2"></div>
+        <p class="card-name">Socios y cuotas mensuales</p>
+        <p class="card-desc">Jugadores fijos con beneficios (descuento, reserva anticipada) y facturación recurrente. Solo tiene sentido en el plan Club.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f2"></div>
+        <p class="card-name">Bloqueo de canchas / mantenimiento</p>
+        <p class="card-desc">Reservas internas, eventos privados, cierre por hora o día. Simple de implementar, lo pedirán rápido.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f2"></div>
+        <p class="card-name">Historial del jugador</p>
+        <p class="card-desc">Reservas anteriores, cancelaciones, estado de pagos. Permite al dueño identificar jugadores problemáticos o fieles.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f2"></div>
+        <p class="card-name">Recordatorio automático (API paga)</p>
+        <p class="card-desc">Mensaje saliente 2hs antes del turno vía Twilio/WATI. Nice-to-have si ya hay cobro anticipado. Evaluar costo vs. margen cuando haya escala.</p>
+        <div class="card-note">Si el turno ya está pago, el incentivo de aparecer ya existe. No es urgente.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-tag tag-f3">Fase 3</span>
+      <span class="section-title">Solo con 100+ clientes estables y datos reales</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-accent accent-f3"></div>
+        <p class="card-name">Ligas y torneos internos</p>
+        <p class="card-desc">Fixtures, resultados, ranking. Lógica propia compleja. Upsell real para clubes grandes, pero construirlo mal es peor que no tenerlo.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f3"></div>
+        <p class="card-name">Escuela y profesores</p>
+        <p class="card-desc">Asignación de alumnos, horarios de clases, cobro de cuotas de escuela. Es casi otro producto dentro del producto.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f3"></div>
+        <p class="card-name">App mobile nativa (jugadores)</p>
+        <p class="card-desc">iOS + Android. La web responsive es suficiente para los primeros 50 clientes. Alto costo de desarrollo y mantenimiento.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-f3"></div>
+        <p class="card-name">IA para optimización de precios</p>
+        <p class="card-desc">Sugerencias basadas en ocupación histórica. Anthropic API ya está en el stack. Requiere al menos 3 meses de datos reales antes de ser útil.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NUNCA -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-tag tag-no">Nunca</span>
+      <span class="section-title">Decisiones de modelo, no de roadmap</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-accent accent-no"></div>
+        <p class="card-name">Punto de venta (bar / buffet)</p>
+        <p class="card-desc">Complejidad fiscal (AFIP, facturación), inventario, impresión de tickets. Otro negocio, otra batalla.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-no"></div>
+        <p class="card-name">Hardware (molinetes, iluminación)</p>
+        <p class="card-desc">Requiere soporte físico presencial. Inescalable con menos de 10hs semanales. El cliente ya tiene proveedor de hardware.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-no"></div>
+        <p class="card-name">Marketplace de jugadores</p>
+        <p class="card-desc">Que jugadores busquen partidos en canchas de otros clubes. Es el modelo de Playtomic. Hacerlo destruye la ventaja diferencial de "tus clientes son tuyos".</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent accent-no"></div>
+        <p class="card-name">Comisión por reserva</p>
+        <p class="card-desc">Es el dolor #1 del cliente con los competidores. Si lo implementás, dejás de ser la alternativa y sos un Playtomic más chico con menos recursos.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Pado · Plan de negocio 2026</span>
+    <span>Confidencial · Mateo, Mar del Plata</span>
+  </footer>
+
+</div>
+</body>
+</html>
