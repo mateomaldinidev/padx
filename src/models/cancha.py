@@ -7,9 +7,6 @@ from src.models.base import Base, TimestampMixin, UUIDMixin
 
 if TYPE_CHECKING:
     from src.models.club import Club
-    from src.models.franja import FranjaPrecio
-    from src.models.reserva import Reserva
-    from src.models.turno_fijo import TurnoFijo
 
 
 class Cancha(Base, UUIDMixin, TimestampMixin):

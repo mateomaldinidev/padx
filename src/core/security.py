@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import time
 from typing import Any
 
@@ -8,10 +7,9 @@ import httpx
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwk, jwt
-from jose.utils import base64url_decode
 
 from src.core.config import Settings
-from src.core.exceptions import AdminSinClub, ClubInvalido, TokenInvalido
+from src.core.exceptions import AdminSinClub, TokenInvalido
 from src.models.club import Club
 
 bearer_scheme = HTTPBearer(auto_error=False)

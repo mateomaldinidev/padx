@@ -101,7 +101,8 @@ class MPCredencialesFaltantes(AppError):
     def __init__(self) -> None:
         super().__init__(
             code="MP_CREDENCIALES_FALTANTES",
-            message="Debe configurar las credenciales de MercadoPago antes de activar el cobro anticipado.",
+            message="Debe configurar las credenciales de MercadoPago "
+            "antes de activar el cobro anticipado.",
             status=422,
         )
 

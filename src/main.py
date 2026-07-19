@@ -61,7 +61,8 @@ def create_app() -> FastAPI:
                             content={
                                 "error": {
                                     "code": "TRIAL_EXPIRADO",
-                                    "message": "El período de prueba ha expirado. Renové tu plan para continuar.",
+                                    "message": "El período de prueba ha expirado. "
+                        "Renové tu plan para continuar.",
                                     "status": 402,
                                     "details": {},
                                 }
