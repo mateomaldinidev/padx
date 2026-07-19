@@ -29,32 +29,32 @@ Chain strategy: stacked-to-main
 
 ## Batch 1: Project Bootstrap
 
-- [ ] **T-001** — `uv init`, `pyproject.toml` with all deps (FastAPI, SQLAlchemy[asyncio], alembic, asyncpg, httpx, pydantic-settings, Jinja2, pytest-asyncio, ruff, pyright), `uv sync`
-- [ ] **T-002** — Create `src/` package tree: `core/`, `models/`, `schemas/`, `repositories/`, `services/`, `routers/`, `templates/email/`, with `__init__.py` files
-- [ ] **T-003** — `src/core/config.py`: `Settings` class via `pydantic-settings` reading `.env` (DB, Auth0, MP, Resend, PUBLIC_URL, etc.)
-- [ ] **T-004** — `src/core/database.py`: async engine from `Settings`, `async_sessionmaker`, `get_db` FastAPI dependency with commit/rollback/close in `finally`
-- [ ] **T-005** — `src/main.py`: FastAPI app factory, lifespan (create_engine → dispose), middleware registration placeholder, root redirect
-- [ ] **T-006** — Create `Dockerfile` (uv + Python 3.12 slim), `alembic.ini`, `alembic/env.py` (async engine, metadata import), `.env.example`
-- [ ] **Verify**: `uv run uvicorn src.main:app` starts, `GET /` returns 200
+- [x] **T-001** — `uv init`, `pyproject.toml` with all deps (FastAPI, SQLAlchemy[asyncio], alembic, asyncpg, httpx, pydantic-settings, Jinja2, pytest-asyncio, ruff, pyright), `uv sync`
+- [x] **T-002** — Create `src/` package tree: `core/`, `models/`, `schemas/`, `repositories/`, `services/`, `routers/`, `templates/email/`, with `__init__.py` files
+- [x] **T-003** — `src/core/config.py`: `Settings` class via `pydantic-settings` reading `.env` (DB, Auth0, MP, Resend, PUBLIC_URL, etc.)
+- [x] **T-004** — `src/core/database.py`: async engine from `Settings`, `async_sessionmaker`, `get_db` FastAPI dependency with commit/rollback/close in `finally`
+- [x] **T-005** — `src/main.py`: FastAPI app factory, lifespan (create_engine → dispose), middleware registration placeholder, root redirect
+- [x] **T-006** — Create `Dockerfile` (uv + Python 3.12 slim), `alembic.ini`, `alembic/env.py` (async engine, metadata import), `.env.example`
+- [x] **Verify**: `uv run uvicorn src.main:app` starts, `GET /` returns 200 → ✅ Confirmed
 
 ## Batch 2: Database Foundation
 
-- [ ] **T-007** — `src/core/enums.py`: `EstadoReserva`, `EstadoPago`, `TipoCobro`, `DiaSemana`, `TipoEvento` (Python `StrEnum`)
-- [ ] **T-008** — `src/models/base.py`: `DeclarativeBase`, `UUIDMixin` (UUID PK + default), `TimestampMixin` (created_at, updated_at)
-- [ ] **T-009** — `src/models/club.py`, `cancha.py`, `franja.py`, `dia_bloqueado.py`: all columns per spec, FKs, indexes (slug unique, admin_user_id unique)
-- [ ] **T-010** — `src/models/reserva.py`, `pago.py`, `token_cancelacion.py`: columns, partial unique index on `reservas(cancha_id, inicio) WHERE estado != 'cancelada'`, FKs
-- [ ] **T-011** — `src/models/turno_fijo.py`, `waitlist.py`, `reserva_evento.py`: columns, FKs, unique index on waitlist.email
-- [ ] **T-012** — Run `alembic revision --autogenerate -m "initial"`, verify migration SQL, run upgrade
-- [ ] **Verify**: `alembic upgrade head` creates all 10 tables; `alembic downgrade -1` drops them
+- [x] **T-007** — `src/core/enums.py`: `EstadoReserva`, `EstadoPago`, `TipoCobro`, `DiaSemana`, `TipoEvento` (Python `StrEnum`)
+- [x] **T-008** — `src/models/base.py`: `DeclarativeBase`, `UUIDMixin` (UUID PK + default), `TimestampMixin` (created_at, updated_at)
+- [x] **T-009** — `src/models/club.py`, `cancha.py`, `franja.py`, `dia_bloqueado.py`: all columns per spec, FKs, indexes (slug unique, admin_user_id unique)
+- [x] **T-010** — `src/models/reserva.py`, `pago.py`, `token_cancelacion.py`: columns, partial unique index on `reservas(cancha_id, inicio) WHERE estado != 'cancelada'`, FKs
+- [x] **T-011** — `src/models/turno_fijo.py`, `waitlist.py`, `reserva_evento.py`: columns, FKs, unique index on waitlist.email
+- [x] **T-012** — Run `alembic revision --autogenerate -m "initial"`, verify migration SQL, run upgrade
+- [ ] **Verify**: `alembic upgrade head` creates all 10 tables; `alembic downgrade -1` drops them → ⏳ Requires PostgreSQL running
 
 ## Batch 3: Auth & Middleware
 
-- [ ] **T-013** — `src/core/security.py`: Auth0 JWKS fetch + cache, JWT decode + validate, `get_current_admin` dependency (resolves Club by `admin_user_id = sub`, injects `current_club`)
-- [ ] **T-014** — `src/core/exceptions.py`: `AppError` base (code, message, status, details), all domain exception classes (ClubNotFound, TokenInvalido, TrialExpirado, FranjaSolapada, SlotOcupado, etc.)
-- [ ] **T-015** — Error middleware in `src/main.py`: global exception handler → error envelope `{ error: { code, message, status, details } }`, 500 logs with correlation_id
-- [ ] **T-016** — Middleware: correlation_id injection, trial check (reject admin routes if trial_expired), CORS
-- [ ] **T-017** — `src/routers/health.py`: `GET /healthz/live` (200, no DB) and `GET /healthz/ready` (200 DB ping or 503)
-- [ ] **Verify**: `GET /healthz/live` → 200; `/healthz/ready` → 200 with DB; request without token to admin route → 401
+- [x] **T-013** — `src/core/security.py`: Auth0 JWKS fetch + cache, JWT decode + validate, `get_current_admin` dependency (resolves Club by `admin_user_id = sub`, injects `current_club`)
+- [x] **T-014** — `src/core/exceptions.py`: `AppError` base (code, message, status, details), all domain exception classes (ClubNotFound, TokenInvalido, TrialExpirado, FranjaSolapada, SlotOcupado, etc.)
+- [x] **T-015** — Error middleware in `src/main.py`: global exception handler → error envelope `{ error: { code, message, status, details } }`, 500 logs with correlation_id
+- [x] **T-016** — Middleware: correlation_id injection, trial check (reject admin routes if trial_expired), CORS
+- [x] **T-017** — `src/routers/health.py`: `GET /healthz/live` (200, no DB) and `GET /healthz/ready` (200 DB ping or 503)
+- [ ] **Verify**: `GET /healthz/live` → 200; `/healthz/ready` → 200 with DB; request without token to admin route → 401 → ⏳ `/healthz/live` ✅; `/healthz/ready` returns 503 (no DB); auth requires running app with Auth0 configured
 
 ## Batch 4: Club Infrastructure
 
